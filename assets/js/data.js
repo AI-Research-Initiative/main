@@ -8,9 +8,9 @@ window.AISRI_DATA = {
     fullName: "AI and Society Research Initiative",
     projectTitle: "Understanding the Impact of Artificial Intelligence on Human Life and Work",
     tagline: "An interdisciplinary academic research initiative at the intersection of economics, education, technology, and the future of work.",
-    contactEmail: "research-office@aisri-initiative.example.org",
-    ethicsEmail: "ethics-review@aisri-initiative.example.org",
-    location: "Interdisciplinary Research Secretariat (Academic Collaboration Network)"
+    contactEmail: "jai@iimj.ac.in",
+    ethicsEmail: "jai@iimj.ac.in",
+    location: "Indian Institute of Management Jammu (IIM Jammu)"
   },
 
   subprojects: [
@@ -343,32 +343,36 @@ window.AISRI_DATA = {
 
   team: [
     {
-      role: "Principal Investigator (Economics & Future of Work)",
-      name: "Faculty Lead — Placeholder Profile",
-      affiliation: "Economics & Public Policy Division",
-      focus: "Labor market transitions, productivity measurement, and comparative survey econometrics.",
-      status: "Template — Update in assets/js/data.js"
+      role: "Principal Investigator",
+      name: "Dr. Jai Kamal",
+      affiliation: "Assistant Professor, Economics & Business Environment — IIM Jammu",
+      focus: "Economics of education, labor economics, policy evaluation, and applications of data science in economics.",
+      email: "jai@iimj.ac.in",
+      profileUrl: "https://www.iimj.ac.in/faculty-data1715.php?n=MTA2"
     },
     {
-      role: "Co-Investigator (Education & Pedagogy)",
-      name: "Education Lead — Placeholder Profile",
-      affiliation: "School & Higher Education Studies",
-      focus: "Cognitive scaffolding, classroom assessment design, and AI literacy across K–12 and universities.",
-      status: "Template — Update in assets/js/data.js"
+      role: "Co-Investigator",
+      name: "Dr. Manu Bansal",
+      affiliation: "Assistant Professor, Economics & Business Environment — IIM Jammu",
+      focus: "Development economics, econometric modeling, panel data analysis, and employment & market outcomes.",
+      email: "manu@iimj.ac.in",
+      profileUrl: "https://www.iimj.ac.in/faculty-data7f71.php?n=Nzg="
     },
     {
-      role: "Co-Investigator (Technology & Software Systems)",
-      name: "Computing Lead — Placeholder Profile",
-      affiliation: "Computer Science & Engineering",
-      focus: "Human-AI software workflows, code quality verification, and developer skill formation.",
-      status: "Template — Update in assets/js/data.js"
+      role: "Co-Investigator",
+      name: "Dr. Naveen Goyal",
+      affiliation: "Assistant Professor, Business Policy, Strategy & Entrepreneurship — IIM Jammu",
+      focus: "Strategic management, strategy-as-practice, organizational routines, and entrepreneurship.",
+      email: "naveen@iimj.ac.in",
+      profileUrl: "https://www.iimj.ac.in/faculty-databfc3.php?n=MTE4"
     },
     {
-      role: "Co-Investigator (Research Ethics & Survey Methodology)",
-      name: "Methodology & Ethics Lead — Placeholder Profile",
-      affiliation: "Quantitative Methods & Ethics Committee",
-      focus: "Multi-cohort sampling, informed consent governance, minor protection, and anonymization protocols.",
-      status: "Template — Update in assets/js/data.js"
+      role: "Co-Investigator",
+      name: "Dr. Ramswarup Bhaskar",
+      affiliation: "Assistant Professor, Business Policy, Strategy & Entrepreneurship — IIM Jammu",
+      focus: "Entrepreneurship research and education, mentoring, technology management, and commercialization.",
+      email: "rbhaskar@iimj.ac.in",
+      profileUrl: "https://www.iimj.ac.in/faculty-data8819.php?n=MTI3"
     }
   ],
 
@@ -379,34 +383,6 @@ window.AISRI_DATA = {
       status: "Protocol Stage",
       date: "2026",
       summary: "Conceptual architecture explaining why separate survey instruments across six populations improve empirical validity over one-size-fits-all AI polls."
-    },
-    {
-      category: "Research Reports",
-      title: "Baseline Cross-Sectoral Survey Report (Wave 1)",
-      status: "Forthcoming (Post-Data Collection)",
-      date: "TBD",
-      summary: "Comparative empirical report synthesizing adoption patterns, productivity trade-offs, and skill concerns across all six target cohorts."
-    },
-    {
-      category: "Policy Briefs",
-      title: "Institutional Guidelines for Responsible AI in Schools and Universities",
-      status: "Planned",
-      date: "TBD",
-      summary: "Evidence-based recommendations for educators, academic integrity boards, and education ministries informed by Sub-Projects 1–3."
-    },
-    {
-      category: "Policy Briefs",
-      title: "Workforce Reskilling & SME AI Readiness Brief",
-      status: "Planned",
-      date: "TBD",
-      summary: "Actionable insights for employers, industry associations, and public-sector agencies informed by Sub-Projects 4–6."
-    },
-    {
-      category: "Datasets",
-      title: "De-Identified Cross-Cohort Survey Microdata & Codebooks",
-      status: "Planned (Subject to Ethics Approval)",
-      date: "TBD",
-      summary: "Anonymized summary tables and reproducible survey instruments prepared for open academic verification once Wave 1 concludes."
     },
     {
       category: "Project Updates",

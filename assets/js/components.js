@@ -167,7 +167,9 @@
             <div class="footer-heading">Ethics &amp; Contact</div>
             <ul class="footer-links">
               <li><a href="mailto:${DATA.initiative.contactEmail}">${DATA.initiative.contactEmail}</a></li>
-              <li><a href="mailto:${DATA.initiative.ethicsEmail}">${DATA.initiative.ethicsEmail}</a></li>
+              ${DATA.initiative.ethicsEmail && DATA.initiative.ethicsEmail !== DATA.initiative.contactEmail
+                ? `<li><a href="mailto:${DATA.initiative.ethicsEmail}">${DATA.initiative.ethicsEmail}</a></li>`
+                : ""}
               <li><a href="${resolvePath("methodology.html")}#ethics">Ethics &amp; Consent Protocol</a></li>
             </ul>
           </div>
@@ -488,9 +490,6 @@
           <li><strong>Voluntary &amp; anonymous:</strong> Minimal demographic grouping only; no personal identifiers required.</li>
           ${cfg.requiresGuardianNote ? "<li><strong>Minor protection:</strong> Parental/guardian consent verification included for high school respondents.</li>" : ""}
         </ul>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:14px; margin-bottom:0;">
-          <em>Site Administrators:</em> Configure the live Google Form link in <code>assets/js/survey-config.js</code> under <code>${sp.id}</code> and set <code>isActive: true</code>.
-        </p>
       `;
       footerEl.innerHTML = `
         <a href="${resolvePath("contact.html")}" class="btn btn-secondary btn-sm">Request Launch Notification</a>
@@ -539,8 +538,11 @@
           </div>
           <h3 style="font-size:1.12rem; margin-bottom:4px;">${member.name}</h3>
           <p style="font-size:0.86rem; font-weight:600; color:var(--text-primary); margin-bottom:10px;">${member.affiliation}</p>
-          <p style="font-size:0.9rem; margin-bottom:12px;">${member.focus}</p>
-          <span class="chip">${member.status}</span>
+          <p style="font-size:0.9rem; margin-bottom:14px;">${member.focus}</p>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            ${member.profileUrl ? `<a class="btn btn-secondary btn-sm" href="${member.profileUrl}" target="_blank" rel="noopener noreferrer">Faculty Profile &nearr;</a>` : ""}
+            ${member.email ? `<a href="mailto:${member.email}" style="font-size:0.86rem; font-weight:500;">${member.email}</a>` : ""}
+          </div>
         </article>`
       )
       .join("");
@@ -554,7 +556,7 @@
     const filterEl = document.getElementById("publications-filters");
     if (!listEl) return;
 
-    const categories = ["All", "Working Papers", "Research Reports", "Policy Briefs", "Datasets", "Project Updates"];
+    const categories = ["All", ...new Set(DATA.publications.map((p) => p.category))];
     let activeCat = "All";
 
     function draw() {
