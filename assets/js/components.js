@@ -37,20 +37,17 @@
         <a class="nav-dropdown-item" href="${resolvePath(sp.slug)}" ${
           active === "subproject:" + sp.id ? 'aria-current="page"' : ""
         }>
-          <span class="dot" style="background:${sp.color}"></span>
+          <span class="dot" aria-hidden="true"></span>
           <span>${sp.title}</span>
         </a>`
       )
       .join("");
 
     mount.innerHTML = `
-      <div class="accent-bar" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </div>
       <div class="container nav-bar">
         <a class="brand" href="${resolvePath("index.html")}">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
             </svg>
@@ -196,21 +193,20 @@
 
         return `
           <article class="card card--interactive subproject-card">
-            <div class="subproject-card-stripe" style="background:${sp.color}"></div>
             <div class="subproject-card-body">
               <div class="subproject-card-top">
-                <div class="icon-badge" style="background:${sp.tint}; color:${sp.color};">
+                <div class="icon-badge">
                   ${sp.icon}
                 </div>
                 <span class="status-pill ${statusClass}">
                   ${statusText}
                 </span>
               </div>
-              <div style="font-size:0.78rem; font-weight:700; color:${sp.color}; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;">
+              <div class="project-kicker">
                 ${sp.number}
               </div>
               <h3>${sp.title}</h3>
-              <div class="subproject-card-target">Target: ${sp.targetSummary}</div>
+              <div class="subproject-card-target">${sp.targetSummary}</div>
               <p style="font-size:0.92rem; margin-bottom:6px;">${sp.introduction.slice(0, 150)}&hellip;</p>
               <div class="theme-chips" aria-label="Sample research themes">
                 ${previewThemes}
@@ -263,7 +259,7 @@
       .map(
         (other) => `
         <a class="nav-dropdown-item" href="${resolvePath(other.slug)}" style="border:1px solid var(--border-light); margin-bottom:6px;">
-          <span class="dot" style="background:${other.color}"></span>
+          <span class="dot" aria-hidden="true"></span>
           <span>${other.title}</span>
         </a>`
       )
@@ -280,7 +276,7 @@
             <span>${sp.title}</span>
           </nav>
           <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
-            <span class="eyebrow" style="background:${sp.tint}; color:${sp.color}; margin-bottom:0;">${sp.number}</span>
+            <span class="eyebrow" style="margin-bottom:0;">${sp.number}</span>
             <span class="status-pill ${cfg.isActive ? "status-pill--active" : "status-pill--pending"}">
               ${cfg.isActive ? "Survey Open" : cfg.statusLabel}
             </span>
@@ -325,7 +321,7 @@
           </div>
 
           <aside class="sticky-sidebar" aria-label="Survey Participation Sidebar">
-            <div class="survey-box" style="border-top:4px solid ${sp.color};">
+            <div class="survey-box">
               <h3>Take the Survey</h3>
               <p style="font-size:0.92rem;">
                 Quick, anonymous survey conducted by the ${DATA.initiative.fullName} (${DATA.initiative.shortName}) at IIM Jammu.
@@ -528,7 +524,7 @@
             <div class="team-card-header">
               ${member.photo ? `<img class="team-avatar" src="${resolvePath(member.photo)}" alt="${member.name}" loading="lazy">` : ""}
               <div>
-                <div style="font-size:0.78rem; font-weight:700; color:var(--blue-dark); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px;">
+                <div class="team-role">
                   ${member.role}
                 </div>
                 <h3 style="font-size:1.14rem; margin-bottom:2px;">${member.name}</h3>
