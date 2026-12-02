@@ -532,15 +532,23 @@
     mount.innerHTML = DATA.team
       .map(
         (member) => `
-        <article class="card">
-          <div style="font-size:0.78rem; font-weight:700; color:var(--blue-dark); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">
-            ${member.role}
+        <article class="card team-card">
+          <div>
+            <div class="team-card-header">
+              ${member.photo ? `<img class="team-avatar" src="${resolvePath(member.photo)}" alt="${member.name}" loading="lazy">` : ""}
+              <div>
+                <div style="font-size:0.78rem; font-weight:700; color:var(--blue-dark); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px;">
+                  ${member.role}
+                </div>
+                <h3 style="font-size:1.14rem; margin-bottom:2px;">${member.name}</h3>
+                <p style="font-size:0.85rem; font-weight:600; color:var(--text-primary); margin-bottom:0;">${member.affiliation}</p>
+              </div>
+            </div>
+            ${member.education ? `<p class="team-education">${member.education}</p>` : ""}
+            <p style="font-size:0.9rem; margin-bottom:14px;">${member.focus}</p>
           </div>
-          <h3 style="font-size:1.12rem; margin-bottom:4px;">${member.name}</h3>
-          <p style="font-size:0.86rem; font-weight:600; color:var(--text-primary); margin-bottom:10px;">${member.affiliation}</p>
-          <p style="font-size:0.9rem; margin-bottom:14px;">${member.focus}</p>
-          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-            ${member.profileUrl ? `<a class="btn btn-secondary btn-sm" href="${member.profileUrl}" target="_blank" rel="noopener noreferrer">Faculty Profile &nearr;</a>` : ""}
+          <div class="team-card-actions">
+            ${member.profileUrl ? `<a class="btn btn-secondary btn-sm" href="${member.profileUrl}" target="_blank" rel="noopener noreferrer">IIM Jammu Profile &nearr;</a>` : ""}
             ${member.email ? `<a href="mailto:${member.email}" style="font-size:0.86rem; font-weight:500;">${member.email}</a>` : ""}
           </div>
         </article>`

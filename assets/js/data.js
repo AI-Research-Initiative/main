@@ -343,35 +343,43 @@ window.AISRI_DATA = {
 
   team: [
     {
-      role: "Principal Investigator",
+      role: "Principal Investigator (Economics & Future of Work)",
       name: "Dr. Jai Kamal",
       affiliation: "Assistant Professor, Economics & Business Environment — IIM Jammu",
-      focus: "Economics of education, labor economics, policy evaluation, and applications of data science in economics.",
+      education: "Ph.D. (Economics), IIM Lucknow • MBA, University of Delhi • B.Tech. (CS), SASTRA University",
+      focus: "Assistant Professor in the Economics area at IIM Jammu working at the intersection of data science and economics. His research examines the economics of education, labor economics, and the effect of government policies on educational and labor market outcomes, with publications in Public Choice and the Journal of Human Capital. Previously served as a Junior Research Fellow at UNESCO-MGIEP on the Inclusive Wealth Report.",
       email: "jai@iimj.ac.in",
+      photo: "assets/img/team/jai-kamal.jpg",
       profileUrl: "https://www.iimj.ac.in/faculty-data1715.php?n=MTA2"
     },
     {
-      role: "Co-Investigator",
+      role: "Co-Investigator (Education & Pedagogy)",
       name: "Dr. Manu Bansal",
       affiliation: "Assistant Professor, Economics & Business Environment — IIM Jammu",
-      focus: "Development economics, econometric modeling, panel data analysis, and employment & market outcomes.",
+      education: "Ph.D. (Economics & Social Science), IIM Bangalore • PGDM (RM), XIMB • B.Tech. (ECE)",
+      focus: "Assistant Professor in Economics & Business Environment at IIM Jammu and recipient of the Mirae Assets Scholar Award (2019). Holding a Ph.D. from IIM Bangalore, his expertise spans econometric modeling, panel data analysis (R, STATA, QGIS), development economics, intellectual property rights, and empirical research on employment and economic uncertainty.",
       email: "manu@iimj.ac.in",
+      photo: "assets/img/team/manu-bansal.jpg",
       profileUrl: "https://www.iimj.ac.in/faculty-data7f71.php?n=Nzg="
     },
     {
-      role: "Co-Investigator",
+      role: "Co-Investigator (Technology & Software Systems)",
       name: "Dr. Naveen Goyal",
       affiliation: "Assistant Professor, Business Policy, Strategy & Entrepreneurship — IIM Jammu",
-      focus: "Strategic management, strategy-as-practice, organizational routines, and entrepreneurship.",
+      education: "Ph.D. (Strategic Management), IIM Calcutta • B.Tech. (Chemical Engineering), IIT Roorkee",
+      focus: "Assistant Professor in Business Policy, Strategy & Entrepreneurship at IIM Jammu with a Ph.D. from IIM Calcutta and a B.Tech. from IIT Roorkee. His research applies a strategy-as-practice lens to frontline practitioners, material arrangements, and organizational work, informed by prior industry engineering experience in Gurugram and Den Haag.",
       email: "naveen@iimj.ac.in",
+      photo: "assets/img/team/naveen-goyal.jpg",
       profileUrl: "https://www.iimj.ac.in/faculty-databfc3.php?n=MTE4"
     },
     {
-      role: "Co-Investigator",
+      role: "Co-Investigator (Entrepreneurship)",
       name: "Dr. Ramswarup Bhaskar",
       affiliation: "Assistant Professor, Business Policy, Strategy & Entrepreneurship — IIM Jammu",
-      focus: "Entrepreneurship research and education, mentoring, technology management, and commercialization.",
+      education: "Ph.D., IIT Kanpur • M.Tech., IIT Kanpur",
+      focus: "Assistant Professor in Business Policy, Strategy & Entrepreneurship at IIM Jammu with master's and doctoral degrees in Entrepreneurship from IIT Kanpur. With over nine years in entrepreneurship research, education, and mentoring—including policy work for CSTUP, AKTU, NSTEDB-DST, and MSDE—his interests focus on startup financing, knowledge partnerships, and technology commercialization.",
       email: "rbhaskar@iimj.ac.in",
+      photo: "assets/img/team/ramswarup-bhaskar.jpg",
       profileUrl: "https://www.iimj.ac.in/faculty-data8819.php?n=MTI3"
     }
   ],
