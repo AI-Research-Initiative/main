@@ -1,0 +1,648 @@
+/**
+ * AISRI — Reusable Components & Interactive Behavior
+ * Hydrates shared header, footer, cards, sub-project pages, consent modal,
+ * FAQ accordions, publication filters, and contact inquiry builder.
+ */
+(function () {
+  const DATA = window.AISRI_DATA;
+  const CONFIG = window.AISRI_SURVEY_CONFIG;
+
+  function getRootPrefix() {
+    const bodyRoot = document.body.getAttribute("data-root");
+    return bodyRoot ? bodyRoot.replace(/\/+$/, "") : ".";
+  }
+
+  function resolvePath(relPath) {
+    const root = getRootPrefix();
+    return root === "." ? relPath : `${root}/${relPath}`;
+  }
+
+  function getActivePage() {
+    return document.body.getAttribute("data-page") || "";
+  }
+
+  /* -----------------------------------------------------------------------
+     Shared Header & Navigation
+     ----------------------------------------------------------------------- */
+  function renderHeader() {
+    const mount = document.getElementById("site-header");
+    if (!mount) return;
+
+    const active = getActivePage();
+    const isSubproject = active.startsWith("subproject:");
+
+    const dropdownItems = DATA.subprojects
+      .map(
+        (sp) => `
+        <a class="nav-dropdown-item" href="${resolvePath(sp.slug)}" ${
+          active === "subproject:" + sp.id ? 'aria-current="page"' : ""
+        }>
+          <span class="dot" style="background:${sp.color}"></span>
+          <span>${sp.title}</span>
+        </a>`
+      )
+      .join("");
+
+    mount.innerHTML = `
+      <div class="accent-bar" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="container nav-bar">
+        <a class="brand" href="${resolvePath("index.html")}">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">${DATA.initiative.shortName}</span>
+            <span class="brand-tag">${DATA.initiative.fullName}</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" id="nav-toggle-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          Menu
+        </button>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links" id="primary-nav">
+            <li><a class="nav-link" href="${resolvePath("index.html")}" ${active === "home" ? 'aria-current="page"' : ""}>Home</a></li>
+            <li class="nav-dropdown" id="subprojects-dropdown">
+              <button class="nav-link nav-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" ${
+                isSubproject ? 'aria-current="page"' : ""
+              }>
+                Sub-Projects
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="nav-dropdown-menu" role="menu">
+                ${dropdownItems}
+              </div>
+            </li>
+            <li><a class="nav-link" href="${resolvePath("about.html")}" ${active === "about" ? 'aria-current="page"' : ""}>About</a></li>
+            <li><a class="nav-link" href="${resolvePath("methodology.html")}" ${active === "methodology" ? 'aria-current="page"' : ""}>Methodology</a></li>
+            <li><a class="nav-link" href="${resolvePath("team.html")}" ${active === "team" ? 'aria-current="page"' : ""}>Team</a></li>
+            <li><a class="nav-link" href="${resolvePath("publications.html")}" ${active === "publications" ? 'aria-current="page"' : ""}>Publications</a></li>
+            <li><a class="nav-link" href="${resolvePath("contact.html")}" ${active === "contact" ? 'aria-current="page"' : ""}>Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    `;
+
+    const toggleBtn = document.getElementById("nav-toggle-btn");
+    const navList = document.getElementById("primary-nav");
+    const dropdown = document.getElementById("subprojects-dropdown");
+    const dropdownBtn = dropdown ? dropdown.querySelector(".nav-dropdown-btn") : null;
+
+    if (toggleBtn && navList) {
+      toggleBtn.addEventListener("click", () => {
+        const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
+        toggleBtn.setAttribute("aria-expanded", String(!expanded));
+        navList.classList.toggle("open", !expanded);
+      });
+    }
+
+    if (dropdown && dropdownBtn) {
+      dropdownBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const expanded = dropdownBtn.getAttribute("aria-expanded") === "true";
+        dropdownBtn.setAttribute("aria-expanded", String(!expanded));
+        dropdown.classList.toggle("open", !expanded);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove("open");
+          dropdownBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+  }
+
+  /* -----------------------------------------------------------------------
+     Shared Footer
+     ----------------------------------------------------------------------- */
+  function renderFooter() {
+    const mount = document.getElementById("site-footer");
+    if (!mount) return;
+
+    const spLinks = DATA.subprojects
+      .map((sp) => `<li><a href="${resolvePath(sp.slug)}">${sp.title}</a></li>`)
+      .join("");
+
+    mount.innerHTML = `
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand-name" style="margin-bottom:8px;">${DATA.initiative.shortName} — ${DATA.initiative.fullName}</div>
+            <p style="font-size:0.88rem; max-width:340px;">
+              An independent, interdisciplinary academic research initiative studying how Artificial Intelligence shapes education, work, innovation, and society.
+            </p>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0;">
+              Voluntary participation &bull; Minimal data collection &bull; Non-commercial empirical research
+            </p>
+          </div>
+          <div>
+            <div class="footer-heading">Sub-Projects</div>
+            <ul class="footer-links">
+              ${spLinks}
+            </ul>
+          </div>
+          <div>
+            <div class="footer-heading">Research Initiative</div>
+            <ul class="footer-links">
+              <li><a href="${resolvePath("about.html")}">About the Research</a></li>
+              <li><a href="${resolvePath("methodology.html")}">Research Methodology</a></li>
+              <li><a href="${resolvePath("team.html")}">Research Team</a></li>
+              <li><a href="${resolvePath("publications.html")}">Publications &amp; Findings</a></li>
+              <li><a href="${resolvePath("contact.html")}">Contact Us</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-heading">Ethics &amp; Contact</div>
+            <ul class="footer-links">
+              <li><a href="mailto:${DATA.initiative.contactEmail}">${DATA.initiative.contactEmail}</a></li>
+              <li><a href="mailto:${DATA.initiative.ethicsEmail}">${DATA.initiative.ethicsEmail}</a></li>
+              <li><a href="${resolvePath("methodology.html")}#ethics">Ethics &amp; Consent Protocol</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 ${DATA.initiative.fullName} (${DATA.initiative.shortName}). Academic Research Platform.</span>
+          <span>Economics &bull; Education &bull; Technology &bull; Future of Work</span>
+        </div>
+      </div>
+    `;
+  }
+
+  /* -----------------------------------------------------------------------
+     Homepage: Six Sub-Project Cards
+     ----------------------------------------------------------------------- */
+  function renderSubprojectGrid() {
+    const grid = document.getElementById("subprojects-grid");
+    if (!grid) return;
+
+    grid.innerHTML = DATA.subprojects
+      .map((sp) => {
+        const cfg = CONFIG[sp.id] || { isActive: false, estimatedTime: "10 minutes", statusLabel: "Instrument Under Preparation" };
+        const statusClass = cfg.isActive ? "status-pill--active" : "status-pill--pending";
+        const statusText = cfg.isActive ? "Survey Open" : cfg.statusLabel;
+        const previewThemes = sp.themes.slice(0, 3).map((t) => `<span class="chip">${t}</span>`).join("");
+
+        return `
+          <article class="card card--interactive subproject-card">
+            <div class="subproject-card-stripe" style="background:${sp.color}"></div>
+            <div class="subproject-card-body">
+              <div class="subproject-card-top">
+                <div class="icon-badge" style="background:${sp.tint}; color:${sp.color};">
+                  ${sp.icon}
+                </div>
+                <span class="status-pill ${statusClass}">
+                  ${statusText}
+                </span>
+              </div>
+              <div style="font-size:0.78rem; font-weight:700; color:${sp.color}; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;">
+                ${sp.number}
+              </div>
+              <h3>${sp.title}</h3>
+              <div class="subproject-card-target">Target: ${sp.targetSummary}</div>
+              <p style="font-size:0.92rem; margin-bottom:6px;">${sp.introduction.slice(0, 150)}&hellip;</p>
+              <div class="theme-chips" aria-label="Sample research themes">
+                ${previewThemes}
+              </div>
+            </div>
+            <div class="subproject-card-footer">
+              <span class="time-note">Est. ${cfg.estimatedTime}</span>
+              <a class="btn btn-secondary btn-sm" href="${resolvePath(sp.slug)}">Explore Study &rarr;</a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  /* -----------------------------------------------------------------------
+     Sub-Project Dedicated Page Renderer
+     ----------------------------------------------------------------------- */
+  function renderSubprojectPage() {
+    const container = document.getElementById("subproject-detail-root");
+    if (!container) return;
+
+    const id = container.getAttribute("data-subproject-id");
+    const sp = DATA.subprojects.find((item) => item.id === id);
+    if (!sp) return;
+
+    const cfg = CONFIG[sp.id] || { isActive: false, googleFormUrl: "", estimatedTime: "10 minutes", statusLabel: "Instrument Under Preparation" };
+
+    const themesHtml = sp.themes.map((t) => `<span class="chip">${t}</span>`).join("");
+    const objectivesHtml = sp.objectives.map((o) => `<li>${o}</li>`).join("");
+    const eligibilityHtml = sp.eligibility.map((e) => `<li>${e}</li>`).join("");
+    const rqHtml = sp.researchQuestions.map((q) => `<li>${q}</li>`).join("");
+    const faqsHtml = sp.faqs
+      .map(
+        (f, idx) => `
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-${idx}">
+            <span>${f.q}</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" id="faq-panel-${idx}">
+            <p style="margin:0;">${f.a}</p>
+          </div>
+        </div>`
+      )
+      .join("");
+
+    const guardianBox = sp.ethicsNote
+      ? `<div class="callout callout--ethics">
+           <h4>Research Ethics &amp; Minor Protection Notice</h4>
+           <p style="font-size:0.92rem;">${sp.ethicsNote}</p>
+         </div>`
+      : "";
+
+    const otherStudies = DATA.subprojects
+      .filter((other) => other.id !== sp.id)
+      .map(
+        (other) => `
+        <a class="nav-dropdown-item" href="${resolvePath(other.slug)}" style="border:1px solid var(--border-light); margin-bottom:6px;">
+          <span class="dot" style="background:${other.color}"></span>
+          <span>${other.title}</span>
+        </a>`
+      )
+      .join("");
+
+    container.innerHTML = `
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="${resolvePath("index.html")}">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="${resolvePath("index.html")}#subprojects">Sub-Projects</a>
+            <span aria-hidden="true">/</span>
+            <span>${sp.title}</span>
+          </nav>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
+            <span class="eyebrow" style="background:${sp.tint}; color:${sp.color}; margin-bottom:0;">${sp.number}</span>
+            <span class="status-pill ${cfg.isActive ? "status-pill--active" : "status-pill--pending"}">
+              ${cfg.isActive ? "Survey Open for Participation" : cfg.statusLabel}
+            </span>
+          </div>
+          <h1 class="page-title">${sp.title}</h1>
+          <p class="page-lead">${sp.introduction}</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container two-col-layout">
+          <div>
+            <h2>Research Objectives</h2>
+            <ul class="check-list" style="margin-bottom:32px;">
+              ${objectivesHtml}
+            </ul>
+
+            <h2>Who Can Participate?</h2>
+            <ul class="check-list" style="margin-bottom:20px;">
+              ${eligibilityHtml}
+            </ul>
+            ${guardianBox}
+
+            <h2 style="margin-top:32px;">Core Research Themes</h2>
+            <div class="theme-chips" style="margin-bottom:32px;">
+              ${themesHtml}
+            </div>
+
+            <h2>Key Research Questions</h2>
+            <ul class="check-list" style="margin-bottom:36px;">
+              ${rqHtml}
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list" style="margin-bottom:36px;">
+              ${faqsHtml}
+            </div>
+
+            <div class="callout callout--info">
+              <h4>Privacy and Confidentiality Statement</h4>
+              <p style="font-size:0.93rem;">${sp.privacyStatement}</p>
+            </div>
+          </div>
+
+          <aside class="sticky-sidebar" aria-label="Survey Participation Sidebar">
+            <div class="survey-box" style="border-top:4px solid ${sp.color};">
+              <h3>Survey Participation</h3>
+              <p style="font-size:0.92rem;">
+                Independent academic survey conducted under the ${DATA.initiative.fullName} (${DATA.initiative.shortName}).
+              </p>
+              <ul class="meta-list">
+                <li><span>Target Cohort</span><span>${sp.targetSummary}</span></li>
+                <li><span>Estimated Time</span><span>${cfg.estimatedTime}</span></li>
+                <li><span>Format</span><span>Google Forms (Anonymous)</span></li>
+                <li><span>Survey Status</span><span>${cfg.isActive ? "Active" : "Pending Configuration"}</span></li>
+              </ul>
+
+              <div class="callout" style="margin:0 0 18px; padding:14px;">
+                <p style="font-size:0.84rem; margin:0;">
+                  <strong>Brief Informed Consent:</strong> Participation is strictly voluntary. No unnecessary personal identifiers are collected, and responses are analyzed solely in aggregate for academic research.
+                </p>
+              </div>
+
+              <button type="button" class="btn btn-primary" style="width:100%;" id="open-consent-modal-btn" data-subproject-id="${sp.id}">
+                Participate in the Survey
+              </button>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin:10px 0 0; text-align:center;">
+                ${cfg.isActive
+                  ? "Opens informed consent confirmation before launching Google Forms."
+                  : "Survey link not yet active; click to view consent protocol and status."}
+              </p>
+            </div>
+
+            <div class="card" style="padding:20px;">
+              <h4 style="font-size:0.98rem; margin-bottom:12px;">Other Sub-Projects</h4>
+              ${otherStudies}
+            </div>
+          </aside>
+        </div>
+      </section>
+    `;
+
+    bindFaqAccordions(container);
+    const openBtn = document.getElementById("open-consent-modal-btn");
+    if (openBtn) {
+      openBtn.addEventListener("click", () => openConsentModal(sp.id));
+    }
+  }
+
+  /* -----------------------------------------------------------------------
+     Informed Consent & Configurable Google Form Modal
+     ----------------------------------------------------------------------- */
+  function ensureConsentModal() {
+    if (document.getElementById("consent-modal-backdrop")) return;
+    const modal = document.createElement("div");
+    modal.id = "consent-modal-backdrop";
+    modal.className = "modal-backdrop";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "consent-modal-title");
+    modal.innerHTML = `
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--blue-dark);">Informed Consent &amp; Survey Access</div>
+            <h3 id="consent-modal-title" style="margin:2px 0 0; font-size:1.15rem;">Study Consent</h3>
+          </div>
+          <button type="button" class="modal-close" id="consent-modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body" id="consent-modal-body"></div>
+        <div class="modal-footer" id="consent-modal-footer"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById("consent-modal-close").addEventListener("click", closeConsentModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeConsentModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeConsentModal();
+      }
+    });
+  }
+
+  function openConsentModal(subprojectId) {
+    ensureConsentModal();
+    const sp = DATA.subprojects.find((s) => s.id === subprojectId);
+    const cfg = CONFIG[subprojectId] || { isActive: false, googleFormUrl: "", estimatedTime: "10 minutes" };
+    if (!sp) return;
+
+    const modal = document.getElementById("consent-modal-backdrop");
+    const titleEl = document.getElementById("consent-modal-title");
+    const bodyEl = document.getElementById("consent-modal-body");
+    const footerEl = document.getElementById("consent-modal-footer");
+
+    titleEl.textContent = `${sp.title} — Informed Consent`;
+
+    const guardianCheckbox = cfg.requiresGuardianNote
+      ? `<label class="consent-check">
+           <input type="checkbox" id="consent-guardian-check">
+           <span>If I am a high school student under the age of 18, I confirm that my parent or legal guardian has reviewed this information and consented to my participation.</span>
+         </label>`
+      : "";
+
+    if (cfg.isActive && cfg.googleFormUrl) {
+      bodyEl.innerHTML = `
+        <p style="font-size:0.94rem;">
+          You are invited to participate in the <strong>${sp.title}</strong> survey under the ${DATA.initiative.fullName} (${DATA.initiative.shortName}).
+        </p>
+        <ul class="check-list" style="font-size:0.9rem; margin-bottom:14px;">
+          <li><strong>Estimated time:</strong> ${cfg.estimatedTime}</li>
+          <li><strong>Voluntary:</strong> You may decline or stop at any time before submitting.</li>
+          <li><strong>Confidentiality:</strong> No unnecessary personal identifiers are collected; results are reported only in aggregate.</li>
+        </ul>
+        <label class="consent-check">
+          <input type="checkbox" id="consent-main-check">
+          <span>I have read the study details and voluntarily agree to participate in this academic survey.</span>
+        </label>
+        ${guardianCheckbox}
+      `;
+
+      footerEl.innerHTML = `
+        <button type="button" class="btn btn-secondary btn-sm" id="consent-cancel-btn">Cancel</button>
+        <a href="${cfg.googleFormUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="consent-proceed-link" aria-disabled="true" style="opacity:0.5; pointer-events:none;">
+          Continue to Google Form &nearr;
+        </a>
+      `;
+
+      const mainCb = document.getElementById("consent-main-check");
+      const guardCb = document.getElementById("consent-guardian-check");
+      const proceedLink = document.getElementById("consent-proceed-link");
+
+      const updateProceed = () => {
+        const ok = mainCb.checked && (!guardCb || guardCb.checked);
+        proceedLink.setAttribute("aria-disabled", String(!ok));
+        proceedLink.style.opacity = ok ? "1" : "0.5";
+        proceedLink.style.pointerEvents = ok ? "auto" : "none";
+      };
+
+      mainCb.addEventListener("change", updateProceed);
+      if (guardCb) guardCb.addEventListener("change", updateProceed);
+      document.getElementById("consent-cancel-btn").addEventListener("click", closeConsentModal);
+    } else {
+      bodyEl.innerHTML = `
+        <div class="callout callout--ethics" style="margin-top:0;">
+          <h4>Survey Status: Not Yet Active</h4>
+          <p style="font-size:0.92rem;">
+            The Google Form instrument for <strong>${sp.title}</strong> is currently under academic review and has not yet been published. No external survey link is active at this time.
+          </p>
+        </div>
+        <p style="font-size:0.92rem;">
+          <strong>Planned Participation Protocol:</strong>
+        </p>
+        <ul class="check-list" style="font-size:0.9rem;">
+          <li><strong>Estimated completion time:</strong> ${cfg.estimatedTime}</li>
+          <li><strong>Voluntary &amp; anonymous:</strong> Minimal demographic grouping only; no personal identifiers required.</li>
+          ${cfg.requiresGuardianNote ? "<li><strong>Minor protection:</strong> Parental/guardian consent verification included for high school respondents.</li>" : ""}
+        </ul>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:14px; margin-bottom:0;">
+          <em>Site Administrators:</em> Configure the live Google Form link in <code>assets/js/survey-config.js</code> under <code>${sp.id}</code> and set <code>isActive: true</code>.
+        </p>
+      `;
+      footerEl.innerHTML = `
+        <a href="${resolvePath("contact.html")}" class="btn btn-secondary btn-sm">Request Launch Notification</a>
+        <button type="button" class="btn btn-primary btn-sm" id="consent-close-ok">Close</button>
+      `;
+      document.getElementById("consent-close-ok").addEventListener("click", closeConsentModal);
+    }
+
+    modal.classList.add("open");
+    document.getElementById("consent-modal-close").focus();
+  }
+
+  function closeConsentModal() {
+    const modal = document.getElementById("consent-modal-backdrop");
+    if (modal) modal.classList.remove("open");
+  }
+
+  /* -----------------------------------------------------------------------
+     FAQ Accordions
+     ----------------------------------------------------------------------- */
+  function bindFaqAccordions(root = document) {
+    const triggers = root.querySelectorAll(".faq-trigger");
+    triggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panelId = btn.getAttribute("aria-controls");
+        const panel = document.getElementById(panelId);
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        if (panel) panel.classList.toggle("open", !expanded);
+      });
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+     Team Page & Homepage Preview
+     ----------------------------------------------------------------------- */
+  function renderTeamList() {
+    const mount = document.getElementById("team-grid");
+    if (!mount) return;
+    mount.innerHTML = DATA.team
+      .map(
+        (member) => `
+        <article class="card">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--blue-dark); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">
+            ${member.role}
+          </div>
+          <h3 style="font-size:1.12rem; margin-bottom:4px;">${member.name}</h3>
+          <p style="font-size:0.86rem; font-weight:600; color:var(--text-primary); margin-bottom:10px;">${member.affiliation}</p>
+          <p style="font-size:0.9rem; margin-bottom:12px;">${member.focus}</p>
+          <span class="chip">${member.status}</span>
+        </article>`
+      )
+      .join("");
+  }
+
+  /* -----------------------------------------------------------------------
+     Publications & Findings Repository (with Category Filter)
+     ----------------------------------------------------------------------- */
+  function renderPublications() {
+    const listEl = document.getElementById("publications-list");
+    const filterEl = document.getElementById("publications-filters");
+    if (!listEl) return;
+
+    const categories = ["All", "Working Papers", "Research Reports", "Policy Briefs", "Datasets", "Project Updates"];
+    let activeCat = "All";
+
+    function draw() {
+      const items = activeCat === "All"
+        ? DATA.publications
+        : DATA.publications.filter((p) => p.category === activeCat);
+
+      listEl.innerHTML = items
+        .map(
+          (item) => `
+          <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+              <span class="eyebrow" style="margin-bottom:0;">${item.category}</span>
+              <span class="status-pill status-pill--pending">${item.status} &bull; ${item.date}</span>
+            </div>
+            <h3 style="font-size:1.12rem; margin-bottom:8px;">${item.title}</h3>
+            <p style="font-size:0.93rem; margin-bottom:0;">${item.summary}</p>
+          </article>`
+        )
+        .join("");
+    }
+
+    if (filterEl) {
+      filterEl.innerHTML = categories
+        .map(
+          (cat) => `<button type="button" class="filter-btn ${cat === activeCat ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+        )
+        .join("");
+
+      filterEl.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-cat");
+          filterEl.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          draw();
+        });
+      });
+    }
+
+    draw();
+  }
+
+  /* -----------------------------------------------------------------------
+     Contact Page Interactive Inquiry Form (Client-Side Mailto Draft)
+     ----------------------------------------------------------------------- */
+  function bindContactForm() {
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("contact-form-status");
+    if (!form || !status) return;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("contact-name").value.trim();
+      const email = document.getElementById("contact-email").value.trim();
+      const topic = document.getElementById("contact-topic").value;
+      const message = document.getElementById("contact-message").value.trim();
+
+      if (!name || !email || !message) {
+        status.innerHTML = `<div class="callout callout--ethics"><p>Please complete your name, email address, and message before generating an inquiry.</p></div>`;
+        return;
+      }
+
+      const subject = encodeURIComponent(`[AISRI Inquiry] ${topic} — ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`);
+      const mailto = `mailto:${DATA.initiative.contactEmail}?subject=${subject}&body=${body}`;
+
+      status.innerHTML = `
+        <div class="callout callout--info">
+          <h4>Inquiry Prepared</h4>
+          <p style="font-size:0.92rem; margin-bottom:10px;">
+            Because this is a static academic research site with no server backend, click below to open your message in your email client, or email <strong>${DATA.initiative.contactEmail}</strong> directly.
+          </p>
+          <a class="btn btn-primary btn-sm" href="${mailto}">Open in Email Client</a>
+        </div>
+      `;
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+     Initialize on DOM Ready
+     ----------------------------------------------------------------------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    renderHeader();
+    renderFooter();
+    renderSubprojectGrid();
+    renderSubprojectPage();
+    renderTeamList();
+    renderPublications();
+    bindFaqAccordions();
+    bindContactForm();
+  });
+})();
