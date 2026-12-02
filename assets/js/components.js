@@ -77,7 +77,7 @@
               <button class="nav-link nav-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" ${
                 isSubproject ? 'aria-current="page"' : ""
               }>
-                Sub-Projects
+                Projects
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
               <div class="nav-dropdown-menu" role="menu">
@@ -141,20 +141,20 @@
           <div>
             <div class="brand-name" style="margin-bottom:8px;">${DATA.initiative.shortName} — ${DATA.initiative.fullName}</div>
             <p style="font-size:0.88rem; max-width:340px;">
-              An independent, interdisciplinary academic research initiative studying how Artificial Intelligence shapes education, work, innovation, and society.
+              Faculty-led empirical research at IIM Jammu exploring how Artificial Intelligence reshapes learning, software engineering, entrepreneurship, and everyday work.
             </p>
             <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0;">
-              Voluntary participation &bull; Minimal data collection &bull; Non-commercial empirical research
+              6 research projects &bull; 4–5 min anonymous surveys &bull; Open academic findings
             </p>
           </div>
           <div>
-            <div class="footer-heading">Sub-Projects</div>
+            <div class="footer-heading">Projects</div>
             <ul class="footer-links">
               ${spLinks}
             </ul>
           </div>
           <div>
-            <div class="footer-heading">Research Initiative</div>
+            <div class="footer-heading">Initiative</div>
             <ul class="footer-links">
               <li><a href="${resolvePath("about.html")}">About the Research</a></li>
               <li><a href="${resolvePath("methodology.html")}">Research Methodology</a></li>
@@ -164,13 +164,11 @@
             </ul>
           </div>
           <div>
-            <div class="footer-heading">Ethics &amp; Contact</div>
+            <div class="footer-heading">Contact</div>
             <ul class="footer-links">
               <li><a href="mailto:${DATA.initiative.contactEmail}">${DATA.initiative.contactEmail}</a></li>
-              ${DATA.initiative.ethicsEmail && DATA.initiative.ethicsEmail !== DATA.initiative.contactEmail
-                ? `<li><a href="mailto:${DATA.initiative.ethicsEmail}">${DATA.initiative.ethicsEmail}</a></li>`
-                : ""}
-              <li><a href="${resolvePath("methodology.html")}#ethics">Ethics &amp; Consent Protocol</a></li>
+              <li style="color:var(--text-secondary);">IIM Jammu</li>
+              <li><a href="${resolvePath("contact.html")}">Send an Inquiry</a></li>
             </ul>
           </div>
         </div>
@@ -220,7 +218,7 @@
             </div>
             <div class="subproject-card-footer">
               <span class="time-note">Est. ${cfg.estimatedTime}</span>
-              <a class="btn btn-secondary btn-sm" href="${resolvePath(sp.slug)}">Explore Study &rarr;</a>
+              <a class="btn btn-secondary btn-sm" href="${resolvePath(sp.slug)}">Explore Project &rarr;</a>
             </div>
           </article>
         `;
@@ -260,13 +258,6 @@
       )
       .join("");
 
-    const guardianBox = sp.ethicsNote
-      ? `<div class="callout callout--ethics">
-           <h4>Research Ethics &amp; Minor Protection Notice</h4>
-           <p style="font-size:0.92rem;">${sp.ethicsNote}</p>
-         </div>`
-      : "";
-
     const otherStudies = DATA.subprojects
       .filter((other) => other.id !== sp.id)
       .map(
@@ -284,14 +275,14 @@
           <nav class="breadcrumbs" aria-label="Breadcrumb">
             <a href="${resolvePath("index.html")}">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="${resolvePath("index.html")}#subprojects">Sub-Projects</a>
+            <a href="${resolvePath("index.html")}#projects">Projects</a>
             <span aria-hidden="true">/</span>
             <span>${sp.title}</span>
           </nav>
           <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
             <span class="eyebrow" style="background:${sp.tint}; color:${sp.color}; margin-bottom:0;">${sp.number}</span>
             <span class="status-pill ${cfg.isActive ? "status-pill--active" : "status-pill--pending"}">
-              ${cfg.isActive ? "Survey Open for Participation" : cfg.statusLabel}
+              ${cfg.isActive ? "Survey Open" : cfg.statusLabel}
             </span>
           </div>
           <h1 class="page-title">${sp.title}</h1>
@@ -308,10 +299,9 @@
             </ul>
 
             <h2>Who Can Participate?</h2>
-            <ul class="check-list" style="margin-bottom:20px;">
+            <ul class="check-list" style="margin-bottom:24px;">
               ${eligibilityHtml}
             </ul>
-            ${guardianBox}
 
             <h2 style="margin-top:32px;">Core Research Themes</h2>
             <div class="theme-chips" style="margin-bottom:32px;">
@@ -329,42 +319,43 @@
             </div>
 
             <div class="callout callout--info">
-              <h4>Privacy and Confidentiality Statement</h4>
+              <h4>Anonymous &amp; Voluntary Participation</h4>
               <p style="font-size:0.93rem;">${sp.privacyStatement}</p>
             </div>
           </div>
 
           <aside class="sticky-sidebar" aria-label="Survey Participation Sidebar">
             <div class="survey-box" style="border-top:4px solid ${sp.color};">
-              <h3>Survey Participation</h3>
+              <h3>Take the Survey</h3>
               <p style="font-size:0.92rem;">
-                Independent academic survey conducted under the ${DATA.initiative.fullName} (${DATA.initiative.shortName}).
+                Quick, anonymous survey conducted by the ${DATA.initiative.fullName} (${DATA.initiative.shortName}) at IIM Jammu.
               </p>
               <ul class="meta-list">
-                <li><span>Target Cohort</span><span>${sp.targetSummary}</span></li>
+                <li><span>Participants</span><span>${sp.targetSummary}</span></li>
                 <li><span>Estimated Time</span><span>${cfg.estimatedTime}</span></li>
                 <li><span>Format</span><span>Google Forms (Anonymous)</span></li>
-                <li><span>Survey Status</span><span>${cfg.isActive ? "Active" : "Pending Configuration"}</span></li>
+                <li><span>Status</span><span>${cfg.isActive ? "Open Now" : "Coming Soon"}</span></li>
               </ul>
 
-              <div class="callout" style="margin:0 0 18px; padding:14px;">
-                <p style="font-size:0.84rem; margin:0;">
-                  <strong>Brief Informed Consent:</strong> Participation is strictly voluntary. No unnecessary personal identifiers are collected, and responses are analyzed solely in aggregate for academic research.
-                </p>
-              </div>
-
-              <button type="button" class="btn btn-primary" style="width:100%;" id="open-consent-modal-btn" data-subproject-id="${sp.id}">
-                Participate in the Survey
-              </button>
-              <p style="font-size:0.78rem; color:var(--text-muted); margin:10px 0 0; text-align:center;">
-                ${cfg.isActive
-                  ? "Opens informed consent confirmation before launching Google Forms."
-                  : "Survey link not yet active; click to view consent protocol and status."}
-              </p>
+              ${
+                cfg.isActive && cfg.googleFormUrl
+                  ? `<a href="${cfg.googleFormUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+                       Start Survey &nearr;
+                     </a>
+                     <p style="font-size:0.78rem; color:var(--text-muted); margin:10px 0 0; text-align:center;">
+                       No sign-in or personal details required &mdash; opens in Google Forms.
+                     </p>`
+                  : `<button type="button" class="btn btn-primary" style="width:100%;" id="open-consent-modal-btn" data-subproject-id="${sp.id}">
+                       Survey Status
+                     </button>
+                     <p style="font-size:0.78rem; color:var(--text-muted); margin:10px 0 0; text-align:center;">
+                       Survey link is being finalized.
+                     </p>`
+              }
             </div>
 
             <div class="card" style="padding:20px;">
-              <h4 style="font-size:0.98rem; margin-bottom:12px;">Other Sub-Projects</h4>
+              <h4 style="font-size:0.98rem; margin-bottom:12px;">Other Projects</h4>
               ${otherStudies}
             </div>
           </aside>

@@ -1,13 +1,13 @@
 /**
  * AISRI — Central Research Data Store
- * Single source of truth for sub-projects, themes, FAQs, team, and publications.
+ * Single source of truth for projects, themes, FAQs, team, and publications.
  */
 window.AISRI_DATA = {
   initiative: {
     shortName: "AISRI",
     fullName: "AI and Society Research Initiative",
     projectTitle: "Understanding the Impact of Artificial Intelligence on Human Life and Work",
-    tagline: "An interdisciplinary academic research initiative at the intersection of economics, education, technology, and the future of work.",
+    tagline: "Faculty-led empirical research at IIM Jammu exploring how AI is reshaping classrooms, codebases, startups, and everyday work.",
     contactEmail: "jai@iimj.ac.in",
     ethicsEmail: "jai@iimj.ac.in",
     location: "Indian Institute of Management Jammu (IIM Jammu)"
@@ -16,7 +16,7 @@ window.AISRI_DATA = {
   subprojects: [
     {
       id: "students",
-      number: "Sub-Project 1",
+      number: "Project 1",
       slug: "subprojects/students.html",
       title: "AI and Students",
       shortTitle: "Students",
@@ -24,54 +24,54 @@ window.AISRI_DATA = {
       tint: "#e8f0fe",
       icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
       targetSummary: "College and high school students",
-      introduction: "This study investigates how secondary and higher-education students integrate generative AI and intelligent study tools into daily learning, coursework, exam preparation, and career planning. Rather than assuming AI either helps or harms learning, we examine when AI acts as a cognitive scaffold versus when it substitutes for foundational skill formation.",
+      introduction: "From late-night exam prep to coding and essay outlines, AI has quickly become an always-on study partner. This project explores when AI sharpens understanding and curiosity—and when quick answers quietly replace deep learning.",
       objectives: [
-        "Measure the prevalence, frequency, and contexts of AI tool adoption across high school and university cohorts.",
-        "Evaluate how AI usage relates to academic performance, conceptual understanding, and study efficiency.",
-        "Examine potential trade-offs between convenience and independent critical thinking, writing, and problem-solving.",
-        "Assess student awareness of academic integrity standards, citation norms, and future employability expectations."
+        "Measure how often and where high school and college students turn to AI tools.",
+        "Evaluate how AI affects conceptual understanding, grades, and study efficiency.",
+        "Examine the trade-off between convenience and independent critical thinking or problem-solving.",
+        "Understand how clear institutional rules feel—and how students view AI's impact on their future careers."
       ],
       eligibility: [
-        "Currently enrolled full-time or part-time undergraduate, postgraduate, or diploma/college students.",
-        "High school students (Grades 9–12 or equivalent) with verified parental or legal guardian consent prior to participation.",
-        "Students across all academic disciplines (STEM, social sciences, humanities, commerce, arts, and vocational tracks)."
+        "Undergraduate, postgraduate, doctoral, or diploma/college students across any discipline.",
+        "High school students (Grades 9–12 or equivalent).",
+        "Both frequent AI users and students who rarely or never use AI."
       ],
       themes: [
         "AI adoption in education",
-        "Use of ChatGPT and other AI tools for learning",
-        "Impact on academic performance and productivity",
-        "Critical thinking and independent learning",
-        "Creativity and problem-solving",
-        "Academic integrity and AI dependency",
-        "Career aspirations and future employability",
-        "Perceptions of AI in education"
+        "ChatGPT & Gemini in daily study",
+        "Academic performance & speed",
+        "Critical thinking & retention",
+        "Creativity & problem-solving",
+        "Academic integrity & reliance",
+        "Career readiness & employability",
+        "Student expectations"
       ],
       researchQuestions: [
-        "Which academic tasks (concept explanation, drafting, coding, summarizing, test prep) most frequently involve AI assistance?",
-        "How do students distinguish between productive learning support and over-reliance on automated outputs?",
-        "Does regular AI use correlate with changes in self-reported analytical confidence and creative problem-solving?",
-        "How clear are institutional policies on acceptable AI usage, and how do students view AI's impact on their career readiness?"
+        "Which study tasks (concept explanations, summarizing, drafting, coding, exam prep) rely most on AI?",
+        "How do students tell the difference between helpful scaffolding and over-reliance?",
+        "Does regular AI use boost analytical confidence, or make unassisted problem-solving harder?",
+        "How clear are school and university AI policies, and how do students expect AI to shape entry-level jobs?"
       ],
-      ethicsNote: "Special Protection for Minor Respondents: High school participants under the age of majority (typically under 18) must obtain explicit parental or legal guardian consent before accessing the survey. No names, school IDs, IP addresses, or sensitive personal identifiers are collected.",
-      privacyStatement: "Participation is completely voluntary and anonymous. Responses are aggregated solely for peer-reviewed academic analysis and policy research. You may skip non-mandatory demographic items or exit the survey at any point before final submission without consequence.",
+      ethicsNote: null,
+      privacyStatement: "Participation is voluntary and completely anonymous—no names, roll numbers, or email addresses are collected, and findings are reported only in aggregate.",
       faqs: [
         {
-          q: "Do I need advanced technical knowledge of AI to participate?",
-          a: "No. The survey is designed for all students, whether you use AI tools daily, occasionally, or not at all. Non-users provide equally important baseline evidence."
+          q: "Do I need technical knowledge of AI to participate?",
+          a: "Not at all. Whether you use AI tools daily, occasionally, or never, your perspective helps build an accurate picture."
         },
         {
-          q: "Will my college, school, or instructors see my individual answers?",
-          a: "No. We do not collect names, roll numbers, or personal email addresses, and results are reported strictly in aggregate form."
+          q: "Will my school, college, or instructors see my answers?",
+          a: "No. We do not collect names, student IDs, or emails, so individual responses cannot be traced."
         },
         {
-          q: "What are the consent rules for high school students?",
-          a: "Students under 18 must review the study notice with a parent or guardian and confirm guardian consent prior to completing the questionnaire."
+          q: "How long does the survey take?",
+          a: "About 4–5 minutes."
         }
       ]
     },
     {
       id: "school-teachers",
-      number: "Sub-Project 2",
+      number: "Project 2",
       slug: "subprojects/school-teachers.html",
       title: "AI and School Teachers",
       shortTitle: "School Teachers",
@@ -79,53 +79,53 @@ window.AISRI_DATA = {
       tint: "#e6f4ea",
       icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
       targetSummary: "Primary, middle, and high school educators",
-      introduction: "School teachers stand at the front line of technological change in foundational education. This sub-project gathers empirical evidence from K–12 educators on how AI tools are reshaping lesson design, differentiated instruction, grading workloads, classroom integrity, and long-term teacher roles.",
+      introduction: "K–12 educators are navigating AI on two fronts at once: using it to lighten lesson prep while rethinking homework in a world of instant answers. This project captures what actually works—and what creates extra friction—inside real classrooms.",
       objectives: [
-        "Document classroom adoption of AI tools for lesson planning, worksheet creation, and formative assessment.",
-        "Measure perceived changes in teacher administrative workload, preparation time, and instructional quality.",
-        "Identify gaps in formal teacher training, institutional AI literacy, and school-level policy support.",
-        "Analyze educators' perspectives on student AI dependency, assessment integrity, and evolving pedagogical methods."
+        "Map how teachers use AI for lesson planning, worksheets, rubrics, and differentiated instruction.",
+        "Measure whether AI cuts administrative workload or adds new fact-checking overhead.",
+        "Identify gaps in formal teacher training and school-level AI guidance.",
+        "Understand how educators are adapting homework and assessments as student AI access grows."
       ],
       eligibility: [
-        "Currently practicing primary, middle, secondary, or senior-secondary school teachers across public, private, or international schools.",
-        "Subject educators across sciences, mathematics, languages, humanities, arts, and special education."
+        "Practicing primary, middle, secondary, or senior-secondary school teachers (public, private, or international).",
+        "Educators across sciences, math, languages, humanities, arts, computing, and special education."
       ],
       themes: [
-        "Adoption of AI in classroom teaching",
-        "AI-assisted lesson planning and assessment",
-        "Teacher productivity and workload",
+        "Classroom AI adoption",
+        "Lesson planning & rubrics",
+        "Teacher workload & time saved",
         "Personalised learning",
-        "Impact on teaching methodologies",
-        "Teacher training and AI literacy",
-        "Concerns regarding student dependency and academic integrity",
-        "Future of the teaching profession"
+        "Assessment redesign",
+        "Teacher training & AI literacy",
+        "Student dependency concerns",
+        "Future of teaching"
       ],
       researchQuestions: [
-        "To what extent do AI tools reduce routine preparation and grading time versus introducing new verification overhead?",
-        "How effectively can AI-generated materials support differentiated and personalised learning in diverse classrooms?",
-        "What forms of professional development do teachers need to evaluate AI outputs critically and guide students responsibly?",
-        "How are teachers adapting homework, classroom exercises, and oral/project assessments in response to student AI access?"
+        "Does AI genuinely save preparation time, or does verifying generated materials offset the gains?",
+        "How effectively can AI help tailor lessons for classrooms with diverse learning speeds?",
+        "What practical training do teachers need most to evaluate AI outputs confidently?",
+        "How are teachers shifting toward in-class, oral, or project assessments in response to AI?"
       ],
       ethicsNote: null,
-      privacyStatement: "All teacher responses remain strictly anonymous and confidential. Individual school names are not required, and findings are published only as statistical summaries to inform educational policy and teacher training frameworks.",
+      privacyStatement: "Responses are strictly anonymous—no personal or school names are requested, and findings are published solely as statistical summaries.",
       faqs: [
         {
-          q: "Can teachers who do not use AI in class still participate?",
-          a: "Yes. Understanding barriers to adoption, skepticism, and institutional constraints is central to balanced academic evidence."
+          q: "Can teachers who don't use AI in class still participate?",
+          a: "Yes. Understanding skepticism, barriers, and institutional gaps is just as valuable as tracking active adoption."
         },
         {
           q: "Does the survey ask for my school's name?",
-          a: "No. We only ask general contextual descriptors (such as grade level taught, subject area, and school type) to analyze patterns across settings."
+          a: "No. We only ask broad context such as grade level and primary subject area."
         },
         {
-          q: "How will the study findings help educators?",
-          a: "Summary reports and policy briefs will be openly published on this platform to guide school administrators and teacher-training programs."
+          q: "How will the study findings be shared?",
+          a: "Summary reports and insights will be published openly in the Publications section to inform schools and educator training."
         }
       ]
     },
     {
       id: "university-professors",
-      number: "Sub-Project 3",
+      number: "Project 3",
       slug: "subprojects/university-professors.html",
       title: "AI and University Professors",
       shortTitle: "University Professors",
@@ -133,53 +133,53 @@ window.AISRI_DATA = {
       tint: "#f3e8fd",
       icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
       targetSummary: "University faculty, lecturers, and academic researchers",
-      introduction: "Higher education faces simultaneous shifts in pedagogy, assessment, and scholarly knowledge production. This sub-project examines how university professors and researchers use AI across teaching, curriculum design, literature synthesis, data analysis, and academic publishing—while assessing concerns over scholarly rigor and research ethics.",
+      introduction: "Universities are simultaneously rethinking how courses are taught, how theses are supervised, and how scholarship is produced. This project examines how faculty balance faster research workflows against citation errors, originality, and evolving academic norms.",
       objectives: [
-        "Map AI adoption across undergraduate/postgraduate teaching, rubric design, and academic evaluation.",
-        "Evaluate how AI influences research productivity, manuscript preparation, coding, and literature review workflows.",
-        "Assess faculty concerns regarding scholarly independence, peer-review integrity, and student critical thinking.",
-        "Explore curriculum redesign efforts and long-term expectations for university faculty roles."
+        "Track AI adoption across lecture design, rubric creation, and student supervision.",
+        "Assess how AI influences coding, literature synthesis, manuscript drafting, and research speed.",
+        "Examine faculty perspectives on scholarly rigor, hallucinated citations, and publishing norms.",
+        "Document how departments are redesigning exams, vivas, and curricula for an AI-enabled era."
       ],
       eligibility: [
-        "Assistant, associate, and full professors, lecturers, teaching fellows, and postdoctoral researchers at universities or colleges.",
-        "Faculty across all disciplines, including natural sciences, engineering, social sciences, management, law, and humanities."
+        "Assistant, associate, and full professors, lecturers, teaching fellows, and postdoctoral researchers.",
+        "Faculty across STEM, social sciences, management, law, medicine, and humanities."
       ],
       themes: [
-        "AI in teaching and academic research",
-        "AI-assisted content creation and evaluation",
-        "Research productivity and academic writing",
-        "Impact on critical thinking and scholarly independence",
-        "AI in curriculum development",
-        "Changes in higher education pedagogy",
-        "Academic integrity and research ethics",
-        "Future of universities and faculty roles"
+        "AI in teaching & research",
+        "Syllabus & exam redesign",
+        "Research productivity & writing",
+        "Critical thinking & originality",
+        "Curriculum integration",
+        "Higher-education pedagogy",
+        "Publishing & disclosure norms",
+        "Future of faculty roles"
       ],
       researchQuestions: [
-        "How do faculty balance efficiency gains in research drafting and coding against risks of citation hallucination and homogenized scholarship?",
-        "What changes have professors introduced in syllabus design, take-home exams, and dissertation supervision?",
-        "Where do disciplines diverge regarding ethical disclosure and acceptable AI assistance in academic publishing?",
-        "How do senior and early-career faculty differ in their expectations for the future of university instruction?"
+        "How do faculty weigh efficiency gains in coding and drafting against risks of hallucination and homogenized prose?",
+        "Which assessment formats—proctored exams, oral defenses, or process-tracked projects—are gaining ground?",
+        "Where do disciplines agree or diverge on disclosing AI assistance in academic publishing?",
+        "How do faculty expect teaching and research roles to evolve over the next five years?"
       ],
       ethicsNote: null,
-      privacyStatement: "Responses are collected without personal or institutional identifiers unless a faculty member voluntarily opts into follow-up correspondence through a separate channel. Data are stored securely and analyzed exclusively in aggregate.",
+      privacyStatement: "Responses are collected anonymously with no personal or institutional identifiers and analyzed strictly in aggregate.",
       faqs: [
         {
           q: "Are humanities and non-technical faculty eligible?",
-          a: "Yes. Capturing disciplinary variation across humanities, social sciences, business, and STEM is a core objective of this sub-project."
+          a: "Yes. Comparing perspectives across humanities, social sciences, management, and STEM is a central goal of this project."
         },
         {
-          q: "Does the survey distinguish between AI use in teaching versus research?",
-          a: "Yes. Separate question blocks examine classroom pedagogy/assessment and scholarly research/publishing practices."
+          q: "Does the survey separate teaching use from research use?",
+          a: "Yes. Separate questions examine classroom pedagogy/assessment and scholarly research workflows."
         },
         {
-          q: "Will anonymized summary tables be shared with academic communities?",
-          a: "Yes. Working papers and summary findings will be released in the Publications & Findings section of this platform."
+          q: "Will summary findings be shared openly?",
+          a: "Yes. Working papers and summary findings will be published in the Publications section."
         }
       ]
     },
     {
       id: "coders",
-      number: "Sub-Project 4",
+      number: "Project 4",
       slug: "subprojects/coders.html",
       title: "AI and Coders / Software Developers",
       shortTitle: "Coders & Developers",
@@ -187,53 +187,53 @@ window.AISRI_DATA = {
       tint: "#e4f7fb",
       icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
       targetSummary: "Software engineers, programmers, and technical builders",
-      introduction: "Software development is among the earliest knowledge domains transformed by AI coding assistants and agentic workflows. This sub-project investigates how developers use AI tools for code generation, refactoring, testing, and debugging—examining both productivity gains and emerging risks around code quality, technical debt, skill atrophy, and entry-level career pathways.",
+      introduction: "AI coding assistants and agentic workflows hit software engineering before almost any other field. This project looks past the hype to measure real productivity gains, debugging overhead, code quality risks, and what happens to junior developer growth.",
       objectives: [
-        "Measure real-world adoption of AI coding assistants across roles, experience levels, and tech stacks.",
-        "Evaluate impacts on coding velocity, debugging efficiency, documentation, and defect rates.",
-        "Examine shifts in core technical skill requirements, system design emphasis, and reliance on AI-generated code.",
-        "Investigate developer perceptions of hiring trends, junior-developer training, and long-term career resilience."
+        "Measure real-world adoption of AI coding tools across roles and experience levels.",
+        "Compare speedups in boilerplate generation against time spent reviewing and debugging AI code.",
+        "Examine which engineering skills—architecture, specification, testing—are rising in value.",
+        "Track developer views on junior hiring, skill atrophy, and 5-year career resilience."
       ],
       eligibility: [
-        "Professional software engineers, full-stack/backend/frontend developers, data engineers, DevOps/SRE specialists, and QA engineers.",
-        "Independent open-source contributors, freelance programmers, and technical trainees actively writing production or project code."
+        "Software engineers, full-stack/backend/frontend developers, data/ML engineers, DevOps/SREs, and QA engineers.",
+        "Freelance programmers, open-source contributors, and technical trainees."
       ],
       themes: [
-        "Adoption of AI coding assistants",
-        "Changes in software development productivity",
-        "Code quality, debugging, and problem-solving",
-        "Changes in technical skill requirements",
-        "Learning and professional development",
-        "Job displacement and employment opportunities",
-        "Dependence on AI-generated code",
-        "Future of software development careers"
+        "AI coding assistants & agents",
+        "Net development velocity",
+        "Code quality & debugging",
+        "Shifting engineering skills",
+        "Learning new stacks",
+        "Junior hiring & headcount",
+        "Reliance on generated code",
+        "Developer career outlook"
       ],
       researchQuestions: [
-        "How do productivity gains from AI code generation compare with time spent reviewing, debugging, and validating AI-written output?",
-        "Does heavy reliance on coding assistants hinder foundational debugging intuition among early-career programmers?",
-        "Which software engineering competencies (architecture, security review, domain modeling, specification) are becoming more valuable?",
-        "How do developers perceive AI's net effect on team headcount, junior hiring, and compensation trajectories?"
+        "After review and debugging overhead, do AI coding tools deliver a large speedup or mostly break even?",
+        "Does heavy AI assistance weaken foundational debugging intuition among newer developers?",
+        "Which competencies—architecture, domain modeling, security review—matter most now?",
+        "How is AI shaping entry-level hiring and team sizing across software organizations?"
       ],
       ethicsNote: null,
-      privacyStatement: "No proprietary code, repository URLs, employer names, or personal identifiers are requested. All data are anonymous and used solely for empirical academic analysis of software work.",
+      privacyStatement: "No code snippets, repository URLs, or employer names are collected. All responses are completely anonymous.",
       faqs: [
         {
-          q: "Does the survey ask me to share code snippets or company details?",
-          a: "No. All questions focus on workflow practices, perceived productivity, code quality, skill development, and career outlook."
+          q: "Does the survey ask for code snippets or company details?",
+          a: "No. Questions focus strictly on workflow practices, speed vs. review trade-offs, skill growth, and career outlook."
         },
         {
-          q: "Can junior developers or self-taught coders participate?",
-          a: "Yes. Comparing experiences across junior, mid-level, and senior engineers is essential for understanding how AI reshapes skill acquisition."
+          q: "Can junior or self-taught developers participate?",
+          a: "Yes. Comparing junior, mid-level, and senior engineers is essential for understanding how AI reshapes skill building."
         },
         {
           q: "How long does the developer survey take?",
-          a: "Approximately 10–12 minutes."
+          a: "About 4–5 minutes."
         }
       ]
     },
     {
       id: "entrepreneurs",
-      number: "Sub-Project 5",
+      number: "Project 5",
       slug: "subprojects/entrepreneurs.html",
       title: "AI and Entrepreneurs",
       shortTitle: "Entrepreneurs",
@@ -241,53 +241,53 @@ window.AISRI_DATA = {
       tint: "#fef7e0",
       icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>`,
       targetSummary: "Startup founders, SME owners, and business leaders",
-      introduction: "AI is altering the cost structure, team sizing, and competitive dynamics of new ventures and small-to-medium enterprises. This sub-project explores how entrepreneurs deploy AI across operations, marketing, finance, customer service, and strategic decision-making—while uncovering adoption barriers, capital constraints, and organizational restructuring.",
+      introduction: "Can a five-person startup now ship like a fifty-person company—or do cost, talent, and messy data hold most small businesses back? This project investigates where founders actually see ROI from AI and what barriers keep SMEs on the sidelines.",
       objectives: [
-        "Examine operational adoption of AI across early-stage startups, MSMEs, and growth-stage ventures.",
-        "Quantify perceived impacts on operating costs, speed to market, and cross-functional productivity.",
-        "Identify structural barriers to AI adoption (cost, talent, data readiness, regulatory uncertainty, customer trust).",
-        "Assess how AI influences hiring decisions, lean team structures, and competitive positioning."
+        "Map AI adoption across startups, MSMEs, solo founders, and family businesses.",
+        "Measure where AI lowers operating costs or lets lean teams scale output.",
+        "Pinpoint practical adoption barriers—cost, talent, data readiness, trust, and unclear ROI.",
+        "Examine how AI influences hiring plans, decision-making, and competitive advantage."
       ],
       eligibility: [
-        "Startup founders, co-founders, small and medium enterprise (SME) owners, solo entrepreneurs, and family-business leaders.",
-        "Ventures across technology, retail, manufacturing, services, healthcare, fintech, education, and social enterprise."
+        "Startup founders, co-founders, SME owners, solo entrepreneurs, and family-business leaders.",
+        "Ventures across technology, retail, manufacturing, services, healthcare, education, and social enterprise."
       ],
       themes: [
-        "AI adoption in business operations",
-        "AI-driven innovation and entrepreneurship",
-        "Cost reduction and productivity improvements",
-        "AI in marketing, finance, and customer service",
-        "Business decision-making",
-        "Barriers to AI adoption",
-        "Impact on employment and organisational structure",
-        "Competitive advantage and future business opportunities"
+        "AI in business operations",
+        "Lean teams & scaling output",
+        "Cost reduction & ROI",
+        "Marketing, finance & support",
+        "Strategic decision-making",
+        "Adoption barriers in SMEs",
+        "Hiring & org structure",
+        "Competitive moat"
       ],
       researchQuestions: [
-        "In which business functions (marketing, customer support, financial forecasting, operations) do entrepreneurs realize the fastest measurable value?",
-        "Does AI enable smaller founding teams to scale revenue without proportional headcount growth?",
-        "What non-technical barriers—such as trust, compliance, integration effort, or employee readiness—limit SME adoption?",
-        "How durable is AI-derived competitive advantage when foundational tools are widely accessible?"
+        "Which business functions—marketing, customer support, operations, or finance—deliver the clearest value?",
+        "Does AI actually let startups grow revenue without proportional headcount growth?",
+        "What keeps traditional SMEs from adopting AI even when off-the-shelf tools are inexpensive?",
+        "When everyone has access to the same AI models, what still creates a durable competitive edge?"
       ],
       ethicsNote: null,
-      privacyStatement: "No company financial statements, trade secrets, or venture names are collected. Participation is anonymous and analyzed strictly in aggregate across industry sectors and firm sizes.",
+      privacyStatement: "No company names, financial statements, or trade secrets are collected. Participation is anonymous and reported strictly in aggregate.",
       faqs: [
         {
           q: "Is this survey only for AI startups?",
-          a: "Not at all. We specifically seek traditional businesses, service firms, retail/manufacturing SMEs, and non-AI startups to avoid selection bias."
+          a: "Not at all. Traditional businesses, retail/manufacturing SMEs, and non-AI firms are especially important to include."
         },
         {
-          q: "Will sensitive business metrics or revenue figures be disclosed?",
-          a: "No. Any size or stage indicators use broad ranges without identifying your firm."
+          q: "Will revenue or sensitive business metrics be asked?",
+          a: "No. We only ask broad indicators like industry sector and approximate team size."
         },
         {
           q: "Are non-adopters welcome to respond?",
-          a: "Yes. Understanding why certain businesses choose not to adopt AI is equally valuable for economic research."
+          a: "Yes. Understanding why businesses decide not to adopt AI is just as important as studying active adopters."
         }
       ]
     },
     {
       id: "working-professionals",
-      number: "Sub-Project 6",
+      number: "Project 6",
       slug: "subprojects/working-professionals.html",
       title: "AI and Working Professionals",
       shortTitle: "Working Professionals",
@@ -295,43 +295,43 @@ window.AISRI_DATA = {
       tint: "#fce8e6",
       icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="2" y1="13" x2="22" y2="13"/></svg>`,
       targetSummary: "Private, public-sector, and government employees",
-      introduction: "Across corporate offices, public-sector institutions, and government departments, AI tools are rapidly entering everyday workflows—from drafting reports and summarizing meetings to supporting analytical decisions. This sub-project captures the lived experience of working professionals regarding task automation, changing job scopes, reskilling needs, work-life balance, and job security.",
+      introduction: "From drafting memos and summarizing meetings to navigating corporate AI bans, everyday knowledge work is changing fast. This project captures how employees experience AI's real impact on workload intensity, work-life balance, reskilling, and job security.",
       objectives: [
-        "Assess how AI tools are integrated into day-to-day workflows across private, public, and government organizations.",
-        "Evaluate impacts on routine task automation, output quality, and perceived workplace productivity.",
-        "Examine evolving skill demands, access to employer-sponsored reskilling, and changes in job responsibilities.",
-        "Analyze employee perceptions of work-life balance, workplace autonomy, job security, and career expectations."
+        "Compare workplace AI adoption and rules across private firms, public enterprises, and government agencies.",
+        "Test whether time saved on routine tasks improves work-life balance or raises workload expectations.",
+        "Measure access to employer-sponsored reskilling versus informal self-learning.",
+        "Understand how professionals view accountability, shifting job scopes, and 5-year career security."
       ],
       eligibility: [
-        "Individuals employed in private companies, public-sector enterprises, government departments, non-profits, and institutional settings.",
-        "Professionals across administration, finance, HR, legal, policy, operations, healthcare, consulting, communications, and analytics."
+        "Employees in private companies, public-sector enterprises, government departments, and non-profits.",
+        "Professionals across operations, finance, HR, legal, policy, marketing, healthcare, and analytics."
       ],
       themes: [
-        "AI adoption in everyday professional activities",
-        "Changes in workplace productivity",
-        "Automation of routine tasks",
-        "Changes in job responsibilities",
-        "Skill requirements and reskilling",
-        "Job security and employment concerns",
-        "Work-life balance",
-        "Future of work and career expectations"
+        "AI in everyday workflows",
+        "Workplace productivity",
+        "Workload vs. work-life balance",
+        "Corporate & public-sector policies",
+        "Reskilling & training gaps",
+        "Accountability for AI errors",
+        "Job security outlook",
+        "Future of knowledge work"
       ],
       researchQuestions: [
-        "Does automating routine tasks translate into better work-life balance, or does it raise output expectations and workload intensity?",
-        "How do adoption rates and workplace governance differ between private corporations and public-sector/government agencies?",
-        "Are organizations providing structured reskilling programs, or are employees learning AI tools informally on their own?",
-        "Which professional roles report heightened job anxiety versus expanded strategic responsibilities?"
+        "Does automating routine tasks give employees breathing room—or raise performance expectations?",
+        "How sharply do AI access and governance differ between private firms and government agencies?",
+        "Are employers investing in structured reskilling, or leaving workers to figure AI out on their own?",
+        "Which roles feel augmented by AI versus exposed to displacement pressure?"
       ],
       ethicsNote: null,
-      privacyStatement: "Responses are completely anonymous. We do not collect employer names, employee IDs, or contact details, ensuring participants can share candid perspectives on workplace policies and job security.",
+      privacyStatement: "No employer names, employee IDs, or personal contact details are collected—ensuring candid responses remain completely anonymous.",
       faqs: [
         {
-          q: "I work in a government or public-sector department with restricted AI access—should I participate?",
-          a: "Yes. Documenting institutional restrictions, compliance rules, and public-sector realities is a key aim of this study."
+          q: "I work in a government or regulated office where AI is restricted—should I participate?",
+          a: "Yes. Capturing where AI is restricted or blocked is essential for comparing sectors accurately."
         },
         {
           q: "Can my employer trace my responses?",
-          a: "No. No personal or employer-identifying metadata is collected or stored with survey answers."
+          a: "No. No personal or employer-identifying metadata is collected with your answers."
         },
         {
           q: "What kinds of professions are included?",
@@ -397,7 +397,7 @@ window.AISRI_DATA = {
       title: "AISRI Platform Launch & Instrument Review Phase",
       status: "Current Milestone",
       date: "December 2026",
-      summary: "Central research portal established with six dedicated sub-project landing pages prior to opening Wave 1 Google Form data collection."
+      summary: "Central research portal launched at IIM Jammu with six live project surveys spanning classrooms, coding teams, startups, and workplaces."
     }
   ]
 };
