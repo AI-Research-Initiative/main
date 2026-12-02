@@ -138,10 +138,10 @@
           <div>
             <div class="brand-name" style="margin-bottom:8px;">${DATA.initiative.shortName} — ${DATA.initiative.fullName}</div>
             <p style="font-size:0.88rem; max-width:340px;">
-              Faculty-led empirical research at IIM Jammu exploring how Artificial Intelligence reshapes learning, software engineering, entrepreneurship, and everyday work.
+              Faculty-led empirical research at IIM Jammu exploring how AI is reshaping learning, work, leadership, and policy.
             </p>
             <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0;">
-              6 research projects &bull; 4–5 min anonymous surveys &bull; Open academic findings
+              8 research projects &bull; 4–5 min anonymous surveys &bull; Open academic findings
             </p>
           </div>
           <div>
@@ -186,10 +186,9 @@
 
     grid.innerHTML = DATA.subprojects
       .map((sp) => {
-        const cfg = CONFIG[sp.id] || { isActive: false, estimatedTime: "10 minutes", statusLabel: "Instrument Under Preparation" };
+        const cfg = CONFIG[sp.id] || { isActive: false, estimatedTime: "4–5 minutes", statusLabel: "Survey Coming Soon" };
         const statusClass = cfg.isActive ? "status-pill--active" : "status-pill--pending";
-        const statusText = cfg.isActive ? "Survey Open" : cfg.statusLabel;
-        const previewThemes = sp.themes.slice(0, 3).map((t) => `<span class="chip">${t}</span>`).join("");
+        const statusText = cfg.statusLabel || (cfg.isActive ? "Survey Open" : "Survey Coming Soon");
 
         return `
           <article class="card card--interactive subproject-card">
@@ -207,10 +206,7 @@
               </div>
               <h3>${sp.title}</h3>
               <div class="subproject-card-target">${sp.targetSummary}</div>
-              <p style="font-size:0.92rem; margin-bottom:6px;">${sp.introduction.slice(0, 150)}&hellip;</p>
-              <div class="theme-chips" aria-label="Sample research themes">
-                ${previewThemes}
-              </div>
+              <p style="font-size:0.96rem; margin-bottom:0;">${sp.introduction}</p>
             </div>
             <div class="subproject-card-footer">
               <span class="time-note">Est. ${cfg.estimatedTime}</span>
@@ -233,7 +229,41 @@
     const sp = DATA.subprojects.find((item) => item.id === id);
     if (!sp) return;
 
-    const cfg = CONFIG[sp.id] || { isActive: false, googleFormUrl: "", estimatedTime: "10 minutes", statusLabel: "Instrument Under Preparation" };
+    const cfg = CONFIG[sp.id] || { isActive: false, googleFormUrl: "", estimatedTime: "4–5 minutes", statusLabel: "Survey Coming Soon" };
+    const statusText = cfg.statusLabel || (cfg.isActive ? "Survey Open" : "Survey Coming Soon");
+
+    let surveyCtaHtml = "";
+    if (cfg.isActive && Array.isArray(cfg.surveys) && cfg.surveys.length) {
+      const btns = cfg.surveys
+        .map(
+          (s) => `
+          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; margin-bottom:10px;">
+            ${s.label} &nearr;
+          </a>`
+        )
+        .join("");
+      surveyCtaHtml = `
+        ${btns}
+        <p style="font-size:0.78rem; color:var(--text-muted); margin:4px 0 0; text-align:center;">
+          No sign-in required &mdash; opens in Google Forms.
+        </p>`;
+    } else if (cfg.isActive && cfg.googleFormUrl) {
+      surveyCtaHtml = `
+        <a href="${cfg.googleFormUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+          Start Survey &nearr;
+        </a>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin:10px 0 0; text-align:center;">
+          No sign-in required &mdash; opens in Google Forms.
+        </p>`;
+    } else {
+      surveyCtaHtml = `
+        <span class="btn btn-secondary" style="width:100%; cursor:default;" aria-disabled="true">
+          Survey Coming Soon
+        </span>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin:10px 0 0; text-align:center;">
+          This questionnaire is being finalized for Wave 1 launch.
+        </p>`;
+    }
 
     const themesHtml = sp.themes.map((t) => `<span class="chip">${t}</span>`).join("");
     const objectivesHtml = sp.objectives.map((o) => `<li>${o}</li>`).join("");
@@ -278,7 +308,7 @@
           <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
             <span class="eyebrow" style="margin-bottom:0;">${sp.number}</span>
             <span class="status-pill ${cfg.isActive ? "status-pill--active" : "status-pill--pending"}">
-              ${cfg.isActive ? "Survey Open" : cfg.statusLabel}
+              ${statusText}
             </span>
           </div>
           <h1 class="page-title">${sp.title}</h1>
@@ -333,21 +363,7 @@
                 <li><span>Status</span><span>${cfg.isActive ? "Open Now" : "Coming Soon"}</span></li>
               </ul>
 
-              ${
-                cfg.isActive && cfg.googleFormUrl
-                  ? `<a href="${cfg.googleFormUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
-                       Start Survey &nearr;
-                     </a>
-                     <p style="font-size:0.78rem; color:var(--text-muted); margin:10px 0 0; text-align:center;">
-                       No sign-in or personal details required &mdash; opens in Google Forms.
-                     </p>`
-                  : `<button type="button" class="btn btn-primary" style="width:100%;" id="open-consent-modal-btn" data-subproject-id="${sp.id}">
-                       Survey Status
-                     </button>
-                     <p style="font-size:0.78rem; color:var(--text-muted); margin:10px 0 0; text-align:center;">
-                       Survey link is being finalized.
-                     </p>`
-              }
+              ${surveyCtaHtml}
             </div>
 
             <div class="card" style="padding:20px;">

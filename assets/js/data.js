@@ -1,13 +1,13 @@
 /**
  * AISRI — Central Research Data Store
- * Single source of truth for projects, themes, FAQs, team, and publications.
+ * Single source of truth for the 8 projects, convenors, and publications.
  */
 window.AISRI_DATA = {
   initiative: {
     shortName: "AISRI",
     fullName: "AI and Society Research Initiative",
     projectTitle: "Understanding the Impact of Artificial Intelligence on Human Life and Work",
-    tagline: "Faculty-led empirical research at IIM Jammu exploring how AI is reshaping classrooms, codebases, startups, and everyday work.",
+    tagline: "Faculty-led empirical research at IIM Jammu exploring how AI is reshaping learning, work, leadership, and policy.",
     contactEmail: "jai@iimj.ac.in",
     ethicsEmail: "jai@iimj.ac.in",
     location: "Indian Institute of Management Jammu (IIM Jammu)"
@@ -18,216 +18,175 @@ window.AISRI_DATA = {
       id: "students",
       number: "Project 1",
       slug: "subprojects/students.html",
-      title: "AI and Students",
-      shortTitle: "Students",
-      color: "#1a73e8",
-      tint: "#e8f0fe",
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
-      targetSummary: "College and high school students",
-      introduction: "From late-night exam prep to coding and essay outlines, AI has quickly become an always-on study partner. This project explores when AI sharpens understanding and curiosity—and when quick answers quietly replace deep learning.",
+      title: "Students & Learners",
+      shortTitle: "Students & Learners",
+      color: "#0071e3",
+      tint: "#f5f5f7",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+      targetSummary: "High school and college students",
+      introduction: "How students use AI for study, writing, and exam prep—and when quick answers replace deep learning.",
       objectives: [
-        "Measure how often and where high school and college students turn to AI tools.",
-        "Evaluate how AI affects conceptual understanding, grades, and study efficiency.",
-        "Examine the trade-off between convenience and independent critical thinking or problem-solving.",
-        "Understand how clear institutional rules feel—and how students view AI's impact on their future careers."
+        "Measure how often high school and college students turn to AI tools.",
+        "Evaluate impacts on comprehension, study speed, and retention.",
+        "Examine student views on academic rules and career readiness."
       ],
       eligibility: [
-        "Undergraduate, postgraduate, doctoral, or diploma/college students across any discipline.",
-        "High school students (Grades 9–12 or equivalent).",
-        "Both frequent AI users and students who rarely or never use AI."
+        "High school students (Grades 9–12) and college, postgraduate, or doctoral learners.",
+        "Both regular AI users and students who rarely or never use AI."
       ],
       themes: [
-        "AI adoption in education",
-        "ChatGPT & Gemini in daily study",
-        "Academic performance & speed",
-        "Critical thinking & retention",
-        "Creativity & problem-solving",
-        "Academic integrity & reliance",
-        "Career readiness & employability",
-        "Student expectations"
+        "Study workflows",
+        "Conceptual retention",
+        "Critical thinking",
+        "Academic integrity",
+        "Career readiness"
       ],
       researchQuestions: [
-        "Which study tasks (concept explanations, summarizing, drafting, coding, exam prep) rely most on AI?",
-        "How do students tell the difference between helpful scaffolding and over-reliance?",
-        "Does regular AI use boost analytical confidence, or make unassisted problem-solving harder?",
-        "How clear are school and university AI policies, and how do students expect AI to shape entry-level jobs?"
+        "Which study tasks rely most heavily on AI assistance?",
+        "Does regular AI use sharpen understanding or make unassisted work harder?",
+        "How do students expect AI to shape entry-level careers?"
       ],
-      ethicsNote: null,
-      privacyStatement: "Participation is voluntary and completely anonymous—no names, roll numbers, or email addresses are collected, and findings are reported only in aggregate.",
+      privacyStatement: "Voluntary and anonymous—no names, roll numbers, or emails are collected.",
       faqs: [
         {
           q: "Do I need technical knowledge of AI to participate?",
-          a: "Not at all. Whether you use AI tools daily, occasionally, or never, your perspective helps build an accurate picture."
+          a: "No. Both daily AI users and non-users are equally welcome."
         },
         {
-          q: "Will my school, college, or instructors see my answers?",
-          a: "No. We do not collect names, student IDs, or emails, so individual responses cannot be traced."
-        },
-        {
-          q: "How long does the survey take?",
-          a: "About 4–5 minutes."
+          q: "Will my school or instructors see my answers?",
+          a: "No. Individual responses are never linked to names or student IDs."
         }
       ]
     },
     {
-      id: "school-teachers",
+      id: "educators",
       number: "Project 2",
-      slug: "subprojects/school-teachers.html",
-      title: "AI and School Teachers",
-      shortTitle: "School Teachers",
-      color: "#1e8e3e",
-      tint: "#e6f4ea",
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-      targetSummary: "Primary, middle, and high school educators",
-      introduction: "K–12 educators are navigating AI on two fronts at once: using it to lighten lesson prep while rethinking homework in a world of instant answers. This project captures what actually works—and what creates extra friction—inside real classrooms.",
+      slug: "subprojects/educators.html",
+      title: "Educators",
+      shortTitle: "Educators",
+      color: "#0071e3",
+      tint: "#f5f5f7",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+      targetSummary: "University professors and school teachers",
+      introduction: "How teachers and faculty balance lesson prep and research speed against verification overhead and exam redesign.",
       objectives: [
-        "Map how teachers use AI for lesson planning, worksheets, rubrics, and differentiated instruction.",
-        "Measure whether AI cuts administrative workload or adds new fact-checking overhead.",
-        "Identify gaps in formal teacher training and school-level AI guidance.",
-        "Understand how educators are adapting homework and assessments as student AI access grows."
+        "Track AI adoption in lesson design, rubrics, grading, and academic research.",
+        "Measure time saved versus time spent fact-checking AI outputs.",
+        "Document how classrooms and universities are rethinking assessments."
       ],
       eligibility: [
-        "Practicing primary, middle, secondary, or senior-secondary school teachers (public, private, or international).",
-        "Educators across sciences, math, languages, humanities, arts, computing, and special education."
+        "Primary, middle, and high school teachers across all subjects.",
+        "University professors, lecturers, and postdoctoral researchers."
       ],
       themes: [
-        "Classroom AI adoption",
-        "Lesson planning & rubrics",
-        "Teacher workload & time saved",
-        "Personalised learning",
+        "Lesson & course prep",
+        "Research workflows",
         "Assessment redesign",
-        "Teacher training & AI literacy",
-        "Student dependency concerns",
-        "Future of teaching"
+        "Faculty training",
+        "Student reliance"
       ],
       researchQuestions: [
-        "Does AI genuinely save preparation time, or does verifying generated materials offset the gains?",
-        "How effectively can AI help tailor lessons for classrooms with diverse learning speeds?",
-        "What practical training do teachers need most to evaluate AI outputs confidently?",
-        "How are teachers shifting toward in-class, oral, or project assessments in response to AI?"
+        "Does AI genuinely reduce educator workload after verification?",
+        "Which exam formats—oral, in-class, or project-based—are replacing take-home work?",
+        "What practical training do schools and universities lack most?"
       ],
-      ethicsNote: null,
-      privacyStatement: "Responses are strictly anonymous—no personal or school names are requested, and findings are published solely as statistical summaries.",
+      privacyStatement: "Strictly anonymous—no personal or institutional names are requested.",
       faqs: [
         {
-          q: "Can teachers who don't use AI in class still participate?",
-          a: "Yes. Understanding skepticism, barriers, and institutional gaps is just as valuable as tracking active adoption."
+          q: "Which survey should I choose?",
+          a: "Use the School Teachers link if you teach K–12, or the University Professors link for higher education."
         },
         {
-          q: "Does the survey ask for my school's name?",
-          a: "No. We only ask broad context such as grade level and primary subject area."
-        },
-        {
-          q: "How will the study findings be shared?",
-          a: "Summary reports and insights will be published openly in the Publications section to inform schools and educator training."
+          q: "Can educators who don't use AI participate?",
+          a: "Yes. Understanding barriers and skepticism is central to this study."
         }
       ]
     },
     {
-      id: "university-professors",
+      id: "employees",
       number: "Project 3",
-      slug: "subprojects/university-professors.html",
-      title: "AI and University Professors",
-      shortTitle: "University Professors",
-      color: "#8430ce",
-      tint: "#f3e8fd",
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
-      targetSummary: "University faculty, lecturers, and academic researchers",
-      introduction: "Universities are simultaneously rethinking how courses are taught, how theses are supervised, and how scholarship is produced. This project examines how faculty balance faster research workflows against citation errors, originality, and evolving academic norms.",
+      slug: "subprojects/employees.html",
+      title: "Employees",
+      shortTitle: "Employees",
+      color: "#0071e3",
+      tint: "#f5f5f7",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="2" y1="13" x2="22" y2="13"/></svg>`,
+      targetSummary: "Private, public-sector, and government staff",
+      introduction: "How workplace AI affects daily speed, workload pressure, work-life balance, reskilling, and job security.",
       objectives: [
-        "Track AI adoption across lecture design, rubric creation, and student supervision.",
-        "Assess how AI influences coding, literature synthesis, manuscript drafting, and research speed.",
-        "Examine faculty perspectives on scholarly rigor, hallucinated citations, and publishing norms.",
-        "Document how departments are redesigning exams, vivas, and curricula for an AI-enabled era."
+        "Compare AI usage and workplace rules across private and public organizations.",
+        "Test whether time saved improves work-life balance or raises output demands.",
+        "Measure access to employer-led reskilling versus self-learning."
       ],
       eligibility: [
-        "Assistant, associate, and full professors, lecturers, teaching fellows, and postdoctoral researchers.",
-        "Faculty across STEM, social sciences, management, law, medicine, and humanities."
+        "Salaried or contracted employees across private, public, government, and non-profit workplaces.",
+        "Professionals in operations, finance, HR, legal, policy, marketing, or services."
       ],
       themes: [
-        "AI in teaching & research",
-        "Syllabus & exam redesign",
-        "Research productivity & writing",
-        "Critical thinking & originality",
-        "Curriculum integration",
-        "Higher-education pedagogy",
-        "Publishing & disclosure norms",
-        "Future of faculty roles"
+        "Daily workflows",
+        "Workload intensity",
+        "Workplace policies",
+        "Reskilling gaps",
+        "Job security"
       ],
       researchQuestions: [
-        "How do faculty weigh efficiency gains in coding and drafting against risks of hallucination and homogenized prose?",
-        "Which assessment formats—proctored exams, oral defenses, or process-tracked projects—are gaining ground?",
-        "Where do disciplines agree or diverge on disclosing AI assistance in academic publishing?",
-        "How do faculty expect teaching and research roles to evolve over the next five years?"
+        "Does AI give employees breathing room or raise expectations?",
+        "How sharply do rules differ between private firms and government offices?",
+        "Are employers funding structured AI training?"
       ],
-      ethicsNote: null,
-      privacyStatement: "Responses are collected anonymously with no personal or institutional identifiers and analyzed strictly in aggregate.",
+      privacyStatement: "No employer names, employee IDs, or emails are collected.",
       faqs: [
         {
-          q: "Are humanities and non-technical faculty eligible?",
-          a: "Yes. Comparing perspectives across humanities, social sciences, management, and STEM is a central goal of this project."
+          q: "What if AI tools are blocked at my workplace?",
+          a: "Your response is essential—capturing restricted environments is a key goal."
         },
         {
-          q: "Does the survey separate teaching use from research use?",
-          a: "Yes. Separate questions examine classroom pedagogy/assessment and scholarly research workflows."
-        },
-        {
-          q: "Will summary findings be shared openly?",
-          a: "Yes. Working papers and summary findings will be published in the Publications section."
+          q: "Can my employer trace my answers?",
+          a: "No. No personal or company identifiers are stored."
         }
       ]
     },
     {
-      id: "coders",
+      id: "business-leaders",
       number: "Project 4",
-      slug: "subprojects/coders.html",
-      title: "AI and Coders / Software Developers",
-      shortTitle: "Coders & Developers",
-      color: "#007b83",
-      tint: "#e4f7fb",
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-      targetSummary: "Software engineers, programmers, and technical builders",
-      introduction: "AI coding assistants and agentic workflows hit software engineering before almost any other field. This project looks past the hype to measure real productivity gains, debugging overhead, code quality risks, and what happens to junior developer growth.",
+      slug: "subprojects/business-leaders.html",
+      title: "Business Leaders",
+      shortTitle: "Business Leaders",
+      color: "#0071e3",
+      tint: "#f5f5f7",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>`,
+      targetSummary: "Executives, directors, and senior managers",
+      introduction: "How organizational leaders evaluate AI ROI, restructure teams, manage risk, and plan long-term talent strategy.",
       objectives: [
-        "Measure real-world adoption of AI coding tools across roles and experience levels.",
-        "Compare speedups in boilerplate generation against time spent reviewing and debugging AI code.",
-        "Examine which engineering skills—architecture, specification, testing—are rising in value.",
-        "Track developer views on junior hiring, skill atrophy, and 5-year career resilience."
+        "Examine how senior leaders prioritize AI investments versus governance risks.",
+        "Measure shifts in team structure, outsourcing, and hiring criteria.",
+        "Identify why enterprise AI pilots succeed or stall in practice."
       ],
       eligibility: [
-        "Software engineers, full-stack/backend/frontend developers, data/ML engineers, DevOps/SREs, and QA engineers.",
-        "Freelance programmers, open-source contributors, and technical trainees."
+        "C-suite executives, VPs, department heads, and senior decision-makers.",
+        "Leaders across enterprise, mid-market, and public-sector institutions."
       ],
       themes: [
-        "AI coding assistants & agents",
-        "Net development velocity",
-        "Code quality & debugging",
-        "Shifting engineering skills",
-        "Learning new stacks",
-        "Junior hiring & headcount",
-        "Reliance on generated code",
-        "Developer career outlook"
+        "Executive strategy",
+        "Enterprise ROI",
+        "Workforce planning",
+        "Risk & governance",
+        "Change management"
       ],
       researchQuestions: [
-        "After review and debugging overhead, do AI coding tools deliver a large speedup or mostly break even?",
-        "Does heavy AI assistance weaken foundational debugging intuition among newer developers?",
-        "Which competencies—architecture, domain modeling, security review—matter most now?",
-        "How is AI shaping entry-level hiring and team sizing across software organizations?"
+        "Where do leaders see measurable ROI versus inflated vendor promises?",
+        "How is AI changing hiring ratios between junior and senior talent?",
+        "What organizational bottlenecks slow enterprise adoption most?"
       ],
-      ethicsNote: null,
-      privacyStatement: "No code snippets, repository URLs, or employer names are collected. All responses are completely anonymous.",
+      privacyStatement: "No organization names or confidential financial metrics are collected.",
       faqs: [
         {
-          q: "Does the survey ask for code snippets or company details?",
-          a: "No. Questions focus strictly on workflow practices, speed vs. review trade-offs, skill growth, and career outlook."
+          q: "How is this different from the Entrepreneurs project?",
+          a: "Business Leaders focuses on established organizations and management strategy, while Entrepreneurs focuses on founders and SMEs."
         },
         {
-          q: "Can junior or self-taught developers participate?",
-          a: "Yes. Comparing junior, mid-level, and senior engineers is essential for understanding how AI reshapes skill building."
-        },
-        {
-          q: "How long does the developer survey take?",
-          a: "About 4–5 minutes."
+          q: "When does this survey open?",
+          a: "The questionnaire is being finalized and will launch shortly."
         }
       ]
     },
@@ -235,107 +194,175 @@ window.AISRI_DATA = {
       id: "entrepreneurs",
       number: "Project 5",
       slug: "subprojects/entrepreneurs.html",
-      title: "AI and Entrepreneurs",
+      title: "Entrepreneurs",
       shortTitle: "Entrepreneurs",
-      color: "#b06000",
-      tint: "#fef7e0",
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>`,
-      targetSummary: "Startup founders, SME owners, and business leaders",
-      introduction: "Can a five-person startup now ship like a fifty-person company—or do cost, talent, and messy data hold most small businesses back? This project investigates where founders actually see ROI from AI and what barriers keep SMEs on the sidelines.",
+      color: "#0071e3",
+      tint: "#f5f5f7",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>`,
+      targetSummary: "Startup founders and SME owners",
+      introduction: "How founders and small businesses use AI to stay lean—and what keeps traditional SMEs on the sidelines.",
       objectives: [
-        "Map AI adoption across startups, MSMEs, solo founders, and family businesses.",
-        "Measure where AI lowers operating costs or lets lean teams scale output.",
-        "Pinpoint practical adoption barriers—cost, talent, data readiness, trust, and unclear ROI.",
-        "Examine how AI influences hiring plans, decision-making, and competitive advantage."
+        "Map AI adoption across startups, MSMEs, and family-run businesses.",
+        "Measure cost savings and output scaling without extra headcount.",
+        "Pinpoint barriers around cost, talent, data readiness, and customer trust."
       ],
       eligibility: [
-        "Startup founders, co-founders, SME owners, solo entrepreneurs, and family-business leaders.",
-        "Ventures across technology, retail, manufacturing, services, healthcare, education, and social enterprise."
+        "Startup founders, co-founders, solo builders, and SME owners.",
+        "Ventures across tech, retail, manufacturing, services, and social impact."
       ],
       themes: [
-        "AI in business operations",
-        "Lean teams & scaling output",
-        "Cost reduction & ROI",
-        "Marketing, finance & support",
-        "Strategic decision-making",
-        "Adoption barriers in SMEs",
-        "Hiring & org structure",
-        "Competitive moat"
+        "Lean operations",
+        "SME adoption barriers",
+        "Cost & ROI",
+        "Hiring plans",
+        "Competitive edge"
       ],
       researchQuestions: [
-        "Which business functions—marketing, customer support, operations, or finance—deliver the clearest value?",
-        "Does AI actually let startups grow revenue without proportional headcount growth?",
-        "What keeps traditional SMEs from adopting AI even when off-the-shelf tools are inexpensive?",
-        "When everyone has access to the same AI models, what still creates a durable competitive edge?"
+        "Which functions—marketing, support, ops, or finance—deliver the fastest value?",
+        "Does AI enable smaller teams to scale without proportional hiring?",
+        "When everyone accesses the same AI models, what builds a durable moat?"
       ],
-      ethicsNote: null,
-      privacyStatement: "No company names, financial statements, or trade secrets are collected. Participation is anonymous and reported strictly in aggregate.",
+      privacyStatement: "No company names, revenue figures, or trade secrets are requested.",
       faqs: [
         {
-          q: "Is this survey only for AI startups?",
-          a: "Not at all. Traditional businesses, retail/manufacturing SMEs, and non-AI firms are especially important to include."
+          q: "Is this only for AI startups?",
+          a: "No—traditional businesses and non-AI SMEs are especially important to include."
         },
         {
-          q: "Will revenue or sensitive business metrics be asked?",
-          a: "No. We only ask broad indicators like industry sector and approximate team size."
-        },
-        {
-          q: "Are non-adopters welcome to respond?",
-          a: "Yes. Understanding why businesses decide not to adopt AI is just as important as studying active adopters."
+          q: "Are non-adopters welcome?",
+          a: "Yes. Understanding why firms choose not to adopt AI is equally valuable."
         }
       ]
     },
     {
-      id: "working-professionals",
+      id: "technology-professionals",
       number: "Project 6",
-      slug: "subprojects/working-professionals.html",
-      title: "AI and Working Professionals",
-      shortTitle: "Working Professionals",
-      color: "#d93025",
-      tint: "#fce8e6",
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="2" y1="13" x2="22" y2="13"/></svg>`,
-      targetSummary: "Private, public-sector, and government employees",
-      introduction: "From drafting memos and summarizing meetings to navigating corporate AI bans, everyday knowledge work is changing fast. This project captures how employees experience AI's real impact on workload intensity, work-life balance, reskilling, and job security.",
+      slug: "subprojects/technology-professionals.html",
+      title: "Technology Professionals",
+      shortTitle: "Tech Professionals",
+      color: "#0071e3",
+      tint: "#f5f5f7",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      targetSummary: "Developers, engineers, and technical builders",
+      introduction: "Measuring real coding speedups, debugging overhead, code quality risks, and junior talent pathways.",
       objectives: [
-        "Compare workplace AI adoption and rules across private firms, public enterprises, and government agencies.",
-        "Test whether time saved on routine tasks improves work-life balance or raises workload expectations.",
-        "Measure access to employer-sponsored reskilling versus informal self-learning.",
-        "Understand how professionals view accountability, shifting job scopes, and 5-year career security."
+        "Compare AI code-generation speed against review and debugging overhead.",
+        "Identify rising engineering competencies—architecture, testing, and specification.",
+        "Assess developer views on junior hiring and 5-year career resilience."
       ],
       eligibility: [
-        "Employees in private companies, public-sector enterprises, government departments, and non-profits.",
-        "Professionals across operations, finance, HR, legal, policy, marketing, healthcare, and analytics."
+        "Software developers, data/ML engineers, DevOps/SREs, and QA engineers.",
+        "Freelance programmers, open-source contributors, and technical trainees."
       ],
       themes: [
-        "AI in everyday workflows",
-        "Workplace productivity",
-        "Workload vs. work-life balance",
-        "Corporate & public-sector policies",
-        "Reskilling & training gaps",
-        "Accountability for AI errors",
-        "Job security outlook",
-        "Future of knowledge work"
+        "Coding assistants",
+        "Net velocity vs. review",
+        "Code quality & debt",
+        "Rising skills",
+        "Junior hiring"
       ],
       researchQuestions: [
-        "Does automating routine tasks give employees breathing room—or raise performance expectations?",
-        "How sharply do AI access and governance differ between private firms and government agencies?",
-        "Are employers investing in structured reskilling, or leaving workers to figure AI out on their own?",
-        "Which roles feel augmented by AI versus exposed to displacement pressure?"
+        "After review and debugging time, how large is the net speedup from AI coding tools?",
+        "Does heavy reliance weaken debugging intuition among early-career engineers?",
+        "How is AI changing entry-level software hiring?"
       ],
-      ethicsNote: null,
-      privacyStatement: "No employer names, employee IDs, or personal contact details are collected—ensuring candid responses remain completely anonymous.",
+      privacyStatement: "No code snippets, repo URLs, or employer names are collected.",
       faqs: [
         {
-          q: "I work in a government or regulated office where AI is restricted—should I participate?",
-          a: "Yes. Capturing where AI is restricted or blocked is essential for comparing sectors accurately."
+          q: "Does the survey ask for code or company details?",
+          a: "No. Questions focus strictly on workflows, quality trade-offs, and career outlook."
         },
         {
-          q: "Can my employer trace my responses?",
-          a: "No. No personal or employer-identifying metadata is collected with your answers."
+          q: "Can junior or self-taught developers participate?",
+          a: "Yes. Comparing junior, mid-level, and senior engineers is central to this study."
+        }
+      ]
+    },
+    {
+      id: "policymakers",
+      number: "Project 7",
+      slug: "subprojects/policymakers.html",
+      title: "Policymakers & Regulators",
+      shortTitle: "Policymakers",
+      color: "#0071e3",
+      tint: "#f5f5f7",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+      targetSummary: "Government officials, regulators, and policy analysts",
+      introduction: "How public institutions balance innovation, workforce transition, public-sector adoption, and practical AI regulation.",
+      objectives: [
+        "Assess institutional readiness for drafting and enforcing AI standards.",
+        "Examine how regulators balance innovation speed against public accountability.",
+        "Identify evidence gaps where policymakers need grounded academic data."
+      ],
+      eligibility: [
+        "Civil servants, regulatory officials, public policy analysts, and legislative advisors.",
+        "Think-tank researchers and governance specialists working on technology or labor policy."
+      ],
+      themes: [
+        "Regulatory readiness",
+        "Public-sector AI",
+        "Workforce transition",
+        "Standards & compliance",
+        "Evidence gaps"
+      ],
+      researchQuestions: [
+        "Which sectors—education, labor, finance, or healthcare—pose the toughest regulatory trade-offs?",
+        "What empirical evidence do policymakers lack most when designing AI rules?",
+        "How prepared are public agencies to deploy AI safely inside government?"
+      ],
+      privacyStatement: "No personal names, official titles, or agency identifiers are collected.",
+      faqs: [
+        {
+          q: "Do I need to work exclusively on AI policy to participate?",
+          a: "No. Officials working on education, labor, commerce, or public administration are equally relevant."
         },
         {
-          q: "What kinds of professions are included?",
-          a: "Any salaried or contracted professional across private, public, non-profit, or government organizations."
+          q: "When does this survey open?",
+          a: "The questionnaire is being finalized and will launch shortly."
+        }
+      ]
+    },
+    {
+      id: "ai-non-users",
+      number: "Project 8",
+      slug: "subprojects/ai-non-users.html",
+      title: "AI Non-Users",
+      shortTitle: "AI Non-Users",
+      color: "#0071e3",
+      tint: "#f5f5f7",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>`,
+      targetSummary: "People who rarely or never use AI tools",
+      introduction: "Most AI research ignores the people opting out. This project examines why millions choose not to use AI—by choice, access, trust, or relevance.",
+      objectives: [
+        "Distinguish deliberate non-use (trust, skill pride, privacy) from access or training barriers.",
+        "Measure whether non-users face growing social or workplace pressure to adopt AI.",
+        "Capture perspectives on human craft, autonomy, and everyday life without AI."
+      ],
+      eligibility: [
+        "Adults across any occupation, age group, or background who rarely or never use AI tools.",
+        "Both intentional opt-outs and people who simply haven't found AI useful or accessible."
+      ],
+      themes: [
+        "Reasons for opting out",
+        "Trust & reliability",
+        "Access & cost barriers",
+        "Social/work pressure",
+        "Value of human craft"
+      ],
+      researchQuestions: [
+        "How much non-use stems from deliberate choice versus lack of access or training?",
+        "Do non-users experience career penalties or pressure from peers and employers?",
+        "What would need to change—if anything—for non-users to consider AI helpful?"
+      ],
+      privacyStatement: "Voluntary and anonymous—no names, emails, or personal identifiers are collected.",
+      faqs: [
+        {
+          q: "What counts as an AI non-user?",
+          a: "Anyone who never uses generative AI tools—or tried them briefly and decided not to continue."
+        },
+        {
+          q: "When does this survey open?",
+          a: "The questionnaire is being finalized and will launch shortly."
         }
       ]
     }
@@ -343,41 +370,41 @@ window.AISRI_DATA = {
 
   team: [
     {
-      role: "Principal Investigator (Economics & Future of Work)",
+      role: "Convenor (Economics & Future of Work)",
       name: "Dr. Jai Kamal",
       affiliation: "Assistant Professor, Economics & Business Environment — IIM Jammu",
-      education: "Ph.D. (Economics), IIM Lucknow • MBA, University of Delhi • B.Tech. (CS), SASTRA University",
-      focus: "Assistant Professor in the Economics area at IIM Jammu working at the intersection of data science and economics. His research examines the economics of education, labor economics, and the effect of government policies on educational and labor market outcomes, with publications in Public Choice and the Journal of Human Capital. Previously served as a Junior Research Fellow at UNESCO-MGIEP on the Inclusive Wealth Report.",
+      education: "Ph.D. (Economics), IIM Lucknow • MBA, University of Delhi • B.Tech. (CS), SASTRA",
+      focus: "Studies economics of education, labor economics, policy evaluation, and data science.",
       email: "jai@iimj.ac.in",
       photo: "assets/img/team/jai-kamal.jpg",
       profileUrl: "https://www.iimj.ac.in/faculty-data1715.php?n=MTA2"
     },
     {
-      role: "Co-Investigator (Education & Pedagogy)",
+      role: "Co-Convenor (Education & Pedagogy)",
       name: "Dr. Manu Bansal",
       affiliation: "Assistant Professor, Economics & Business Environment — IIM Jammu",
-      education: "Ph.D. (Economics & Social Science), IIM Bangalore • PGDM (RM), XIMB • B.Tech. (ECE)",
-      focus: "Assistant Professor in Economics & Business Environment at IIM Jammu and recipient of the Mirae Assets Scholar Award (2019). Holding a Ph.D. from IIM Bangalore, his expertise spans econometric modeling, panel data analysis (R, STATA, QGIS), development economics, intellectual property rights, and empirical research on employment and economic uncertainty.",
+      education: "Ph.D., IIM Bangalore • PGDM (RM), XIMB • B.Tech. (ECE)",
+      focus: "Specializes in econometric modeling, panel data analysis, development economics, and employment.",
       email: "manu@iimj.ac.in",
       photo: "assets/img/team/manu-bansal.jpg",
       profileUrl: "https://www.iimj.ac.in/faculty-data7f71.php?n=Nzg="
     },
     {
-      role: "Co-Investigator (Technology & Software Systems)",
+      role: "Co-Convenor (Technology & Software Systems)",
       name: "Dr. Naveen Goyal",
       affiliation: "Assistant Professor, Business Policy, Strategy & Entrepreneurship — IIM Jammu",
-      education: "Ph.D. (Strategic Management), IIM Calcutta • B.Tech. (Chemical Engineering), IIT Roorkee",
-      focus: "Assistant Professor in Business Policy, Strategy & Entrepreneurship at IIM Jammu with a Ph.D. from IIM Calcutta and a B.Tech. from IIT Roorkee. His research applies a strategy-as-practice lens to frontline practitioners, material arrangements, and organizational work, informed by prior industry engineering experience in Gurugram and Den Haag.",
+      education: "Ph.D. (Strategic Management), IIM Calcutta • B.Tech., IIT Roorkee",
+      focus: "Researches strategic management, strategy-as-practice, and organizational workflows.",
       email: "naveen@iimj.ac.in",
       photo: "assets/img/team/naveen-goyal.jpg",
       profileUrl: "https://www.iimj.ac.in/faculty-databfc3.php?n=MTE4"
     },
     {
-      role: "Co-Investigator (Entrepreneurship)",
+      role: "Co-Convenor (Entrepreneurship)",
       name: "Dr. Ramswarup Bhaskar",
       affiliation: "Assistant Professor, Business Policy, Strategy & Entrepreneurship — IIM Jammu",
       education: "Ph.D., IIT Kanpur • M.Tech., IIT Kanpur",
-      focus: "Assistant Professor in Business Policy, Strategy & Entrepreneurship at IIM Jammu with master's and doctoral degrees in Entrepreneurship from IIT Kanpur. With over nine years in entrepreneurship research, education, and mentoring—including policy work for CSTUP, AKTU, NSTEDB-DST, and MSDE—his interests focus on startup financing, knowledge partnerships, and technology commercialization.",
+      focus: "Focuses on startup financing, entrepreneurship education, and technology commercialization.",
       email: "rbhaskar@iimj.ac.in",
       photo: "assets/img/team/ramswarup-bhaskar.jpg",
       profileUrl: "https://www.iimj.ac.in/faculty-data8819.php?n=MTI3"
@@ -390,14 +417,14 @@ window.AISRI_DATA = {
       title: "Multi-Cohort Framework for Measuring AI Adoption Across Education and Work",
       status: "Protocol Stage",
       date: "2026",
-      summary: "Conceptual architecture explaining why separate survey instruments across six populations improve empirical validity over one-size-fits-all AI polls."
+      summary: "Why separate population-specific surveys yield sharper evidence than generic AI polls."
     },
     {
       category: "Project Updates",
-      title: "AISRI Platform Launch & Instrument Review Phase",
+      title: "AISRI Platform Launch & Wave 1 Surveys",
       status: "Current Milestone",
       date: "December 2026",
-      summary: "Central research portal launched at IIM Jammu with six live project surveys spanning classrooms, coding teams, startups, and workplaces."
+      summary: "Research portal launched at IIM Jammu with eight project tracks across learning, work, leadership, and policy."
     }
   ]
 };

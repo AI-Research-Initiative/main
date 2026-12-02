@@ -1,14 +1,6 @@
 /**
  * AISRI — Survey Configuration
- * -------------------------------------------------------------------------
- * Update this single file to activate or update Google Form links for each
- * independent sub-project.
- *
- * How to activate a survey:
- * 1. Create the dedicated Google Form for the target population.
- * 2. Paste the public form URL (e.g. "https://docs.google.com/forms/d/e/.../viewform")
- *    into `googleFormUrl`.
- * 3. Change `isActive` from `false` to `true`.
+ * Central Google Form links and active status for all 8 projects.
  */
 window.AISRI_SURVEY_CONFIG = {
   students: {
@@ -18,26 +10,36 @@ window.AISRI_SURVEY_CONFIG = {
     requiresGuardianNote: true,
     statusLabel: "Survey Open"
   },
-  "school-teachers": {
-    isActive: true,
-    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScOkKoGGj_bzqPFzBe7D0iAsSnIl1iwz5LHMR8ud98ki2BHEQ/viewform",
-    estimatedTime: "4–5 minutes",
-    requiresGuardianNote: false,
-    statusLabel: "Survey Open"
-  },
-  "university-professors": {
+  educators: {
     isActive: true,
     googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdskn9aJblsOOO-_owQKCHGew2X-5ZWNamU2G0Dvcmtpbd3Lw/viewform",
+    surveys: [
+      {
+        label: "School Teachers Survey",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScOkKoGGj_bzqPFzBe7D0iAsSnIl1iwz5LHMR8ud98ki2BHEQ/viewform"
+      },
+      {
+        label: "University Professors Survey",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSdskn9aJblsOOO-_owQKCHGew2X-5ZWNamU2G0Dvcmtpbd3Lw/viewform"
+      }
+    ],
+    estimatedTime: "4–5 minutes",
+    requiresGuardianNote: false,
+    statusLabel: "Surveys Open"
+  },
+  employees: {
+    isActive: true,
+    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdKHCWNSbdAcf5X9IAouhEHB7aVaOlppx911zICfOFimjFksg/viewform",
     estimatedTime: "4–5 minutes",
     requiresGuardianNote: false,
     statusLabel: "Survey Open"
   },
-  coders: {
-    isActive: true,
-    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe17JJafyXkZb9XJmm1BYadvofGZzOJXtYGbJU2XDRksQ8i2A/viewform",
+  "business-leaders": {
+    isActive: false,
+    googleFormUrl: "",
     estimatedTime: "4–5 minutes",
     requiresGuardianNote: false,
-    statusLabel: "Survey Open"
+    statusLabel: "Survey Coming Soon"
   },
   entrepreneurs: {
     isActive: true,
@@ -46,11 +48,25 @@ window.AISRI_SURVEY_CONFIG = {
     requiresGuardianNote: false,
     statusLabel: "Survey Open"
   },
-  "working-professionals": {
+  "technology-professionals": {
     isActive: true,
-    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdKHCWNSbdAcf5X9IAouhEHB7aVaOlppx911zICfOFimjFksg/viewform",
+    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe17JJafyXkZb9XJmm1BYadvofGZzOJXtYGbJU2XDRksQ8i2A/viewform",
     estimatedTime: "4–5 minutes",
     requiresGuardianNote: false,
     statusLabel: "Survey Open"
+  },
+  policymakers: {
+    isActive: false,
+    googleFormUrl: "",
+    estimatedTime: "4–5 minutes",
+    requiresGuardianNote: false,
+    statusLabel: "Survey Coming Soon"
+  },
+  "ai-non-users": {
+    isActive: false,
+    googleFormUrl: "",
+    estimatedTime: "4–5 minutes",
+    requiresGuardianNote: false,
+    statusLabel: "Survey Coming Soon"
   }
 };

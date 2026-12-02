@@ -55,7 +55,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 body {
@@ -63,7 +63,7 @@ body {
   font-family: var(--font-sans);
   color: var(--text-primary);
   background-color: var(--bg-page);
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -193,17 +193,17 @@ p {
 }
 
 .section-title {
-  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-size: clamp(2.1rem, 3.8vw, 2.9rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   margin-bottom: 14px;
 }
 
 .section-subtitle {
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   color: var(--text-secondary);
   margin-bottom: 0;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 /* Frosted-Glass Apple Header */
@@ -486,19 +486,19 @@ p {
 }
 
 .hero-title {
-  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  font-size: clamp(2.5rem, 4.8vw, 3.8rem);
   font-weight: 700;
-  line-height: 1.08;
-  margin-bottom: 20px;
+  line-height: 1.06;
+  margin-bottom: 22px;
   letter-spacing: -0.035em;
 }
 
 .hero-lead {
-  font-size: 1.12rem;
+  font-size: 1.2rem;
   color: var(--text-secondary);
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   max-width: 600px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .hero-actions {
@@ -668,13 +668,13 @@ p {
 }
 
 .subproject-card h3 {
-  font-size: 1.24rem;
+  font-size: 1.38rem;
   margin-bottom: 6px;
   letter-spacing: -0.02em;
 }
 
 .subproject-card-target {
-  font-size: 0.84rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
   margin-bottom: 12px;
   font-weight: 500;
@@ -733,16 +733,16 @@ p {
 }
 
 .page-title {
-  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-size: clamp(2.25rem, 4.2vw, 3.2rem);
   letter-spacing: -0.03em;
   margin-bottom: 14px;
 }
 
 .page-lead {
-  font-size: 1.1rem;
+  font-size: 1.18rem;
   max-width: 740px;
   margin-bottom: 0;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .two-col-layout {
