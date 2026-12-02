@@ -516,6 +516,8 @@
   function bindFaqAccordions(root = document) {
     const triggers = root.querySelectorAll(".faq-trigger");
     triggers.forEach((btn) => {
+      if (btn.dataset.faqBound === "true") return;
+      btn.dataset.faqBound = "true";
       btn.addEventListener("click", () => {
         const panelId = btn.getAttribute("aria-controls");
         const panel = document.getElementById(panelId);
