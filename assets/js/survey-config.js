@@ -12,45 +12,45 @@
  */
 window.AISRI_SURVEY_CONFIG = {
   students: {
-    isActive: false,
-    googleFormUrl: "",
-    estimatedTime: "8–10 minutes",
+    isActive: true,
+    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScoXKExOCQ5VdiVIe3mANyN3iihwMLiT2UIjs0-TRiXIcsZjw/viewform",
+    estimatedTime: "4–5 minutes",
     requiresGuardianNote: true,
-    statusLabel: "Instrument Under Preparation"
+    statusLabel: "Survey Open"
   },
   "school-teachers": {
-    isActive: false,
-    googleFormUrl: "",
-    estimatedTime: "10–12 minutes",
+    isActive: true,
+    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScOkKoGGj_bzqPFzBe7D0iAsSnIl1iwz5LHMR8ud98ki2BHEQ/viewform",
+    estimatedTime: "4–5 minutes",
     requiresGuardianNote: false,
-    statusLabel: "Instrument Under Preparation"
+    statusLabel: "Survey Open"
   },
   "university-professors": {
-    isActive: false,
-    googleFormUrl: "",
-    estimatedTime: "10–12 minutes",
+    isActive: true,
+    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdskn9aJblsOOO-_owQKCHGew2X-5ZWNamU2G0Dvcmtpbd3Lw/viewform",
+    estimatedTime: "4–5 minutes",
     requiresGuardianNote: false,
-    statusLabel: "Instrument Under Preparation"
+    statusLabel: "Survey Open"
   },
   coders: {
-    isActive: false,
-    googleFormUrl: "",
-    estimatedTime: "10–12 minutes",
+    isActive: true,
+    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe17JJafyXkZb9XJmm1BYadvofGZzOJXtYGbJU2XDRksQ8i2A/viewform",
+    estimatedTime: "4–5 minutes",
     requiresGuardianNote: false,
-    statusLabel: "Instrument Under Preparation"
+    statusLabel: "Survey Open"
   },
   entrepreneurs: {
-    isActive: false,
-    googleFormUrl: "",
-    estimatedTime: "10–12 minutes",
+    isActive: true,
+    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScIO_27zTfzCP3YucJQ6ywiaOVf3-PkS0Yji7mJwx-ClFWtIg/viewform",
+    estimatedTime: "4–5 minutes",
     requiresGuardianNote: false,
-    statusLabel: "Instrument Under Preparation"
+    statusLabel: "Survey Open"
   },
   "working-professionals": {
-    isActive: false,
-    googleFormUrl: "",
-    estimatedTime: "10–12 minutes",
+    isActive: true,
+    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdKHCWNSbdAcf5X9IAouhEHB7aVaOlppx911zICfOFimjFksg/viewform",
+    estimatedTime: "4–5 minutes",
     requiresGuardianNote: false,
-    statusLabel: "Instrument Under Preparation"
+    statusLabel: "Survey Open"
   }
 };
