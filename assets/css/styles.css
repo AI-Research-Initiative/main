@@ -317,15 +317,32 @@ p {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  min-width: 280px;
+  min-width: 290px;
+  max-height: 78vh;
+  overflow-y: auto;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: saturate(180%) blur(20px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
-  padding: 8px;
+  padding: 10px;
   display: none;
   z-index: 1200;
+}
+
+.nav-dropdown-group {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 8px 12px 4px;
+}
+
+.nav-dropdown-group:not(:first-child) {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
 }
 
 .nav-dropdown.open .nav-dropdown-menu,
@@ -586,6 +603,40 @@ p {
   box-shadow: var(--shadow-md);
   border-color: var(--border-subtle);
   transform: translateY(-3px);
+}
+
+/* Phase Groups */
+.phase-group + .phase-group {
+  margin-top: 60px;
+}
+
+.phase-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.phase-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.phase-label {
+  color: var(--blue-dark);
+  margin-right: 8px;
+}
+
+.phase-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  margin: 0;
 }
 
 /* Project Cards */

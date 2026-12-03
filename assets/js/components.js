@@ -31,17 +31,36 @@
     const active = getActivePage();
     const isSubproject = active.startsWith("subproject:");
 
-    const dropdownItems = DATA.subprojects
-      .map(
-        (sp) => `
-        <a class="nav-dropdown-item" href="${resolvePath(sp.slug)}" ${
-          active === "subproject:" + sp.id ? 'aria-current="page"' : ""
-        }>
-          <span class="dot" aria-hidden="true"></span>
-          <span>${sp.title}</span>
-        </a>`
-      )
-      .join("");
+    const phases = Array.isArray(DATA.phases) ? DATA.phases : [];
+    const dropdownItems = phases.length
+      ? phases
+          .map((phase) => {
+            const items = DATA.subprojects
+              .filter((sp) => sp.phaseId === phase.id)
+              .map(
+                (sp) => `
+                <a class="nav-dropdown-item" href="${resolvePath(sp.slug)}" ${
+                  active === "subproject:" + sp.id ? 'aria-current="page"' : ""
+                }>
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>${sp.title}</span>
+                </a>`
+              )
+              .join("");
+            return `<div class="nav-dropdown-group">${phase.label}: ${phase.title}</div>${items}`;
+          })
+          .join("")
+      : DATA.subprojects
+          .map(
+            (sp) => `
+            <a class="nav-dropdown-item" href="${resolvePath(sp.slug)}" ${
+              active === "subproject:" + sp.id ? 'aria-current="page"' : ""
+            }>
+              <span class="dot" aria-hidden="true"></span>
+              <span>${sp.title}</span>
+            </a>`
+          )
+          .join("");
 
     mount.innerHTML = `
       <div class="container nav-bar">
@@ -141,7 +160,7 @@
               Faculty-led empirical research at IIM Jammu exploring how AI is reshaping learning, work, leadership, and policy.
             </p>
             <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0;">
-              8 research projects &bull; 4–5 min anonymous surveys &bull; Open academic findings
+              3 phases &bull; 8 projects &bull; 4–5 min anonymous surveys
             </p>
           </div>
           <div>
@@ -180,39 +199,63 @@
   /* -----------------------------------------------------------------------
      Homepage: Six Sub-Project Cards
      ----------------------------------------------------------------------- */
+  function renderProjectCard(sp) {
+    const cfg = CONFIG[sp.id] || { isActive: false, estimatedTime: "4–5 minutes", statusLabel: "Survey Coming Soon" };
+    const statusClass = cfg.isActive ? "status-pill--active" : "status-pill--pending";
+    const statusText = cfg.statusLabel || (cfg.isActive ? "Survey Open" : "Survey Coming Soon");
+
+    return `
+      <article class="card card--interactive subproject-card">
+        <div class="subproject-card-body">
+          <div class="subproject-card-top">
+            <div class="icon-badge">
+              ${sp.icon}
+            </div>
+            <span class="status-pill ${statusClass}">
+              ${statusText}
+            </span>
+          </div>
+          <div class="project-kicker">
+            ${sp.number}
+          </div>
+          <h3>${sp.title}</h3>
+          <div class="subproject-card-target">${sp.targetSummary}</div>
+          <p style="font-size:0.96rem; margin-bottom:0;">${sp.introduction}</p>
+        </div>
+        <div class="subproject-card-footer">
+          <span class="time-note">Est. ${cfg.estimatedTime}</span>
+          <a class="btn btn-secondary btn-sm" href="${resolvePath(sp.slug)}">Explore Project &rarr;</a>
+        </div>
+      </article>
+    `;
+  }
+
   function renderSubprojectGrid() {
     const grid = document.getElementById("subprojects-grid");
     if (!grid) return;
 
-    grid.innerHTML = DATA.subprojects
-      .map((sp) => {
-        const cfg = CONFIG[sp.id] || { isActive: false, estimatedTime: "4–5 minutes", statusLabel: "Survey Coming Soon" };
-        const statusClass = cfg.isActive ? "status-pill--active" : "status-pill--pending";
-        const statusText = cfg.statusLabel || (cfg.isActive ? "Survey Open" : "Survey Coming Soon");
+    const phases = Array.isArray(DATA.phases) ? DATA.phases : [];
+    if (!phases.length) {
+      grid.innerHTML = `<div class="grid-2">${DATA.subprojects.map(renderProjectCard).join("")}</div>`;
+      return;
+    }
 
+    grid.innerHTML = phases
+      .map((phase) => {
+        const cards = DATA.subprojects
+          .filter((sp) => sp.phaseId === phase.id)
+          .map(renderProjectCard)
+          .join("");
         return `
-          <article class="card card--interactive subproject-card">
-            <div class="subproject-card-body">
-              <div class="subproject-card-top">
-                <div class="icon-badge">
-                  ${sp.icon}
-                </div>
-                <span class="status-pill ${statusClass}">
-                  ${statusText}
-                </span>
-              </div>
-              <div class="project-kicker">
-                ${sp.number}
-              </div>
-              <h3>${sp.title}</h3>
-              <div class="subproject-card-target">${sp.targetSummary}</div>
-              <p style="font-size:0.96rem; margin-bottom:0;">${sp.introduction}</p>
+          <div class="phase-group" id="${phase.id}">
+            <div class="phase-header">
+              <h3 class="phase-title"><span class="phase-label">${phase.label}:</span>${phase.title}</h3>
+              <p class="phase-subtitle">${phase.subtitle}</p>
             </div>
-            <div class="subproject-card-footer">
-              <span class="time-note">Est. ${cfg.estimatedTime}</span>
-              <a class="btn btn-secondary btn-sm" href="${resolvePath(sp.slug)}">Explore Project &rarr;</a>
+            <div class="grid-2">
+              ${cards}
             </div>
-          </article>
+          </div>
         `;
       })
       .join("");
@@ -306,7 +349,7 @@
             <span>${sp.title}</span>
           </nav>
           <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
-            <span class="eyebrow" style="margin-bottom:0;">${sp.number}</span>
+            <span class="eyebrow" style="margin-bottom:0;">${sp.phaseLabel ? `${sp.phaseLabel} &bull; ` : ""}${sp.number}</span>
             <span class="status-pill ${cfg.isActive ? "status-pill--active" : "status-pill--pending"}">
               ${statusText}
             </span>
@@ -357,6 +400,7 @@
                 Quick, anonymous survey conducted by the ${DATA.initiative.fullName} (${DATA.initiative.shortName}) at IIM Jammu.
               </p>
               <ul class="meta-list">
+                ${sp.phaseLabel ? `<li><span>Phase</span><span>${sp.phaseLabel}</span></li>` : ""}
                 <li><span>Participants</span><span>${sp.targetSummary}</span></li>
                 <li><span>Estimated Time</span><span>${cfg.estimatedTime}</span></li>
                 <li><span>Format</span><span>Google Forms (Anonymous)</span></li>

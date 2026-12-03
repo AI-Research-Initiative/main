@@ -13,9 +13,32 @@ window.AISRI_DATA = {
     location: "Indian Institute of Management Jammu (IIM Jammu)"
   },
 
+  phases: [
+    {
+      id: "phase-1",
+      label: "Phase 1",
+      title: "Academia",
+      subtitle: "Students, teachers, and university faculty shaping how AI transforms learning."
+    },
+    {
+      id: "phase-2",
+      label: "Phase 2",
+      title: "Industry",
+      subtitle: "Employees, business leaders, founders, and engineers reshaping modern work."
+    },
+    {
+      id: "phase-3",
+      label: "Phase 3",
+      title: "Policy & Society",
+      subtitle: "Regulators and AI non-users shaping governance, access, and public trust."
+    }
+  ],
+
   subprojects: [
     {
       id: "students",
+      phaseId: "phase-1",
+      phaseLabel: "Phase 1: Academia",
       number: "Project 1",
       slug: "subprojects/students.html",
       title: "Students & Learners",
@@ -60,6 +83,8 @@ window.AISRI_DATA = {
     },
     {
       id: "educators",
+      phaseId: "phase-1",
+      phaseLabel: "Phase 1: Academia",
       number: "Project 2",
       slug: "subprojects/educators.html",
       title: "Educators",
@@ -104,6 +129,8 @@ window.AISRI_DATA = {
     },
     {
       id: "employees",
+      phaseId: "phase-2",
+      phaseLabel: "Phase 2: Industry",
       number: "Project 3",
       slug: "subprojects/employees.html",
       title: "Employees",
@@ -148,6 +175,8 @@ window.AISRI_DATA = {
     },
     {
       id: "business-leaders",
+      phaseId: "phase-2",
+      phaseLabel: "Phase 2: Industry",
       number: "Project 4",
       slug: "subprojects/business-leaders.html",
       title: "Business Leaders",
@@ -192,6 +221,8 @@ window.AISRI_DATA = {
     },
     {
       id: "entrepreneurs",
+      phaseId: "phase-2",
+      phaseLabel: "Phase 2: Industry",
       number: "Project 5",
       slug: "subprojects/entrepreneurs.html",
       title: "Entrepreneurs",
@@ -236,6 +267,8 @@ window.AISRI_DATA = {
     },
     {
       id: "technology-professionals",
+      phaseId: "phase-2",
+      phaseLabel: "Phase 2: Industry",
       number: "Project 6",
       slug: "subprojects/technology-professionals.html",
       title: "Technology Professionals",
@@ -280,6 +313,8 @@ window.AISRI_DATA = {
     },
     {
       id: "policymakers",
+      phaseId: "phase-3",
+      phaseLabel: "Phase 3: Policy & Society",
       number: "Project 7",
       slug: "subprojects/policymakers.html",
       title: "Policymakers & Regulators",
@@ -324,6 +359,8 @@ window.AISRI_DATA = {
     },
     {
       id: "ai-non-users",
+      phaseId: "phase-3",
+      phaseLabel: "Phase 3: Policy & Society",
       number: "Project 8",
       slug: "subprojects/ai-non-users.html",
       title: "AI Non-Users",
@@ -424,7 +461,7 @@ window.AISRI_DATA = {
       title: "AISRI Platform Launch & Wave 1 Surveys",
       status: "Current Milestone",
       date: "December 2026",
-      summary: "Research portal launched at IIM Jammu with eight project tracks across learning, work, leadership, and policy."
+      summary: "Research portal launched at IIM Jammu with eight projects across three phases: Academia, Industry, and Policy & Society."
     }
   ]
 };
