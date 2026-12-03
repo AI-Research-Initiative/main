@@ -460,7 +460,7 @@ window.AISRI_DATA = {
       role: "Investigator (Economics & Future of Work)",
       name: "Dr. Jai Kamal",
       affiliation: "Assistant Professor, Economics & Business Environment — IIM Jammu",
-      education: "Ph.D. (Economics), IIM Lucknow • MBA, University of Delhi • B.Tech. (CS), SASTRA",
+      education: "Ph.D. (Economics), IIM Lucknow • MBA, University of Delhi",
       focus: "Studies economics of education, labor economics, policy evaluation, and data science.",
       email: "jai@iimj.ac.in",
       photo: "assets/img/team/jai-kamal.jpg",
