@@ -160,7 +160,7 @@
               Faculty-led empirical research at IIM Jammu exploring how AI is reshaping learning, work, leadership, and policy.
             </p>
             <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0;">
-              3 phases &bull; 8 projects &bull; 4–5 min anonymous surveys
+              3 phases &bull; 9 projects &bull; 4–5 min anonymous surveys
             </p>
           </div>
           <div>
@@ -242,17 +242,16 @@
 
     grid.innerHTML = phases
       .map((phase) => {
-        const cards = DATA.subprojects
-          .filter((sp) => sp.phaseId === phase.id)
-          .map(renderProjectCard)
-          .join("");
+        const phaseItems = DATA.subprojects.filter((sp) => sp.phaseId === phase.id);
+        const gridClass = phaseItems.length === 3 ? "grid-3" : "grid-2";
+        const cards = phaseItems.map(renderProjectCard).join("");
         return `
           <div class="phase-group" id="${phase.id}">
             <div class="phase-header">
               <h3 class="phase-title"><span class="phase-label">${phase.label}:</span>${phase.title}</h3>
               <p class="phase-subtitle">${phase.subtitle}</p>
             </div>
-            <div class="grid-2">
+            <div class="${gridClass}">
               ${cards}
             </div>
           </div>
@@ -278,11 +277,14 @@
     let surveyCtaHtml = "";
     if (cfg.isActive && Array.isArray(cfg.surveys) && cfg.surveys.length) {
       const btns = cfg.surveys
-        .map(
-          (s) => `
-          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; margin-bottom:10px;">
-            ${s.label} &nearr;
-          </a>`
+        .map((s) =>
+          s.url
+            ? `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; margin-bottom:10px;">
+                 ${s.label} &nearr;
+               </a>`
+            : `<span class="btn btn-secondary" style="width:100%; margin-bottom:10px; cursor:default;" aria-disabled="true">
+                 ${s.label} &mdash; Coming Soon
+               </span>`
         )
         .join("");
       surveyCtaHtml = `

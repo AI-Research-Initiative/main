@@ -1,14 +1,24 @@
 /**
  * AISRI — Survey Configuration
- * Central Google Form links and active status for all 8 projects.
+ * Central Google Form links and active status for all 9 projects.
  */
 window.AISRI_SURVEY_CONFIG = {
   students: {
     isActive: true,
     googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScoXKExOCQ5VdiVIe3mANyN3iihwMLiT2UIjs0-TRiXIcsZjw/viewform",
+    surveys: [
+      {
+        label: "College & University Students Survey",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScoXKExOCQ5VdiVIe3mANyN3iihwMLiT2UIjs0-TRiXIcsZjw/viewform"
+      },
+      {
+        label: "High School Students Survey",
+        url: ""
+      }
+    ],
     estimatedTime: "4–5 minutes",
     requiresGuardianNote: true,
-    statusLabel: "Survey Open"
+    statusLabel: "College Survey Open"
   },
   educators: {
     isActive: true,
@@ -26,6 +36,13 @@ window.AISRI_SURVEY_CONFIG = {
     estimatedTime: "4–5 minutes",
     requiresGuardianNote: false,
     statusLabel: "Surveys Open"
+  },
+  "academic-staff": {
+    isActive: false,
+    googleFormUrl: "",
+    estimatedTime: "4–5 minutes",
+    requiresGuardianNote: false,
+    statusLabel: "Survey Coming Soon"
   },
   employees: {
     isActive: true,

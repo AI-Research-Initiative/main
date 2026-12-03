@@ -1,6 +1,6 @@
 /**
  * AISRI — Central Research Data Store
- * Single source of truth for the 8 projects, convenors, and publications.
+ * Single source of truth for the 9 projects, investigators, and publications.
  */
 window.AISRI_DATA = {
   initiative: {
@@ -18,7 +18,7 @@ window.AISRI_DATA = {
       id: "phase-1",
       label: "Phase 1",
       title: "Academia",
-      subtitle: "Students, teachers, and university faculty shaping how AI transforms learning."
+      subtitle: "Students, educators, and academic staff shaping how AI transforms schools and universities."
     },
     {
       id: "phase-2",
@@ -71,6 +71,10 @@ window.AISRI_DATA = {
       ],
       privacyStatement: "Voluntary and anonymous—no names, roll numbers, or emails are collected.",
       faqs: [
+        {
+          q: "Which student survey should I choose?",
+          a: "Select the College & University Students survey for undergraduate, postgraduate, doctoral, or diploma programs, or the High School Students survey for Grades 9–12."
+        },
         {
           q: "Do I need technical knowledge of AI to participate?",
           a: "No. Both daily AI users and non-users are equally welcome."
@@ -128,10 +132,56 @@ window.AISRI_DATA = {
       ]
     },
     {
+      id: "academic-staff",
+      phaseId: "phase-1",
+      phaseLabel: "Phase 1: Academia",
+      number: "Project 3",
+      slug: "subprojects/academic-staff.html",
+      title: "Academic Staff",
+      shortTitle: "Academic Staff",
+      color: "#0071e3",
+      tint: "#f5f5f7",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      targetSummary: "Lab staff, librarians, TAs, and academic administrators",
+      introduction: "How academic support staff—from lab coordinators and librarians to registrars and teaching assistants—use AI behind the scenes.",
+      objectives: [
+        "Measure AI adoption across academic administration, libraries, labs, and student support.",
+        "Evaluate impacts on routine paperwork, scheduling, and research-support speed.",
+        "Identify training needs and institutional guidelines for campus staff."
+      ],
+      eligibility: [
+        "Academic coordinators, lab instructors, librarians, teaching/research assistants, and exam-office staff.",
+        "Support personnel across schools, colleges, and universities."
+      ],
+      themes: [
+        "Campus administration",
+        "Library & research support",
+        "Lab & TA workflows",
+        "Staff training",
+        "Workload balance"
+      ],
+      researchQuestions: [
+        "Where does AI save the most time in academic operations and student support?",
+        "Are campus staff receiving practical AI training alongside faculty?",
+        "How do institutional rules govern AI use in admissions, records, and libraries?"
+      ],
+      privacyStatement: "Voluntary and anonymous—no personal names, staff IDs, or institution names are collected.",
+      faqs: [
+        {
+          q: "Who is included in Academic Staff?",
+          a: "Non-teaching and instructional-support personnel in schools and universities—including librarians, lab staff, TAs, and academic administrators."
+        },
+        {
+          q: "When does this survey open?",
+          a: "The questionnaire is being finalized and will launch shortly."
+        }
+      ]
+    },
+    {
       id: "employees",
       phaseId: "phase-2",
       phaseLabel: "Phase 2: Industry",
-      number: "Project 3",
+      number: "Project 4",
       slug: "subprojects/employees.html",
       title: "Employees",
       shortTitle: "Employees",
@@ -177,7 +227,7 @@ window.AISRI_DATA = {
       id: "business-leaders",
       phaseId: "phase-2",
       phaseLabel: "Phase 2: Industry",
-      number: "Project 4",
+      number: "Project 5",
       slug: "subprojects/business-leaders.html",
       title: "Business Leaders",
       shortTitle: "Business Leaders",
@@ -223,7 +273,7 @@ window.AISRI_DATA = {
       id: "entrepreneurs",
       phaseId: "phase-2",
       phaseLabel: "Phase 2: Industry",
-      number: "Project 5",
+      number: "Project 6",
       slug: "subprojects/entrepreneurs.html",
       title: "Entrepreneurs",
       shortTitle: "Entrepreneurs",
@@ -269,7 +319,7 @@ window.AISRI_DATA = {
       id: "technology-professionals",
       phaseId: "phase-2",
       phaseLabel: "Phase 2: Industry",
-      number: "Project 6",
+      number: "Project 7",
       slug: "subprojects/technology-professionals.html",
       title: "Technology Professionals",
       shortTitle: "Tech Professionals",
@@ -315,7 +365,7 @@ window.AISRI_DATA = {
       id: "policymakers",
       phaseId: "phase-3",
       phaseLabel: "Phase 3: Policy & Society",
-      number: "Project 7",
+      number: "Project 8",
       slug: "subprojects/policymakers.html",
       title: "Policymakers & Regulators",
       shortTitle: "Policymakers",
@@ -361,7 +411,7 @@ window.AISRI_DATA = {
       id: "ai-non-users",
       phaseId: "phase-3",
       phaseLabel: "Phase 3: Policy & Society",
-      number: "Project 8",
+      number: "Project 9",
       slug: "subprojects/ai-non-users.html",
       title: "AI Non-Users",
       shortTitle: "AI Non-Users",
@@ -407,7 +457,7 @@ window.AISRI_DATA = {
 
   team: [
     {
-      role: "Convenor (Economics & Future of Work)",
+      role: "Investigator (Economics & Future of Work)",
       name: "Dr. Jai Kamal",
       affiliation: "Assistant Professor, Economics & Business Environment — IIM Jammu",
       education: "Ph.D. (Economics), IIM Lucknow • MBA, University of Delhi • B.Tech. (CS), SASTRA",
@@ -417,7 +467,7 @@ window.AISRI_DATA = {
       profileUrl: "https://www.iimj.ac.in/faculty-data1715.php?n=MTA2"
     },
     {
-      role: "Co-Convenor (Education & Pedagogy)",
+      role: "Investigator (Education & Pedagogy)",
       name: "Dr. Manu Bansal",
       affiliation: "Assistant Professor, Economics & Business Environment — IIM Jammu",
       education: "Ph.D., IIM Bangalore • PGDM (RM), XIMB • B.Tech. (ECE)",
@@ -427,7 +477,7 @@ window.AISRI_DATA = {
       profileUrl: "https://www.iimj.ac.in/faculty-data7f71.php?n=Nzg="
     },
     {
-      role: "Co-Convenor (Technology & Software Systems)",
+      role: "Investigator (Technology & Software Systems)",
       name: "Dr. Naveen Goyal",
       affiliation: "Assistant Professor, Business Policy, Strategy & Entrepreneurship — IIM Jammu",
       education: "Ph.D. (Strategic Management), IIM Calcutta • B.Tech., IIT Roorkee",
@@ -437,7 +487,7 @@ window.AISRI_DATA = {
       profileUrl: "https://www.iimj.ac.in/faculty-databfc3.php?n=MTE4"
     },
     {
-      role: "Co-Convenor (Entrepreneurship)",
+      role: "Investigator (Entrepreneurship)",
       name: "Dr. Ramswarup Bhaskar",
       affiliation: "Assistant Professor, Business Policy, Strategy & Entrepreneurship — IIM Jammu",
       education: "Ph.D., IIT Kanpur • M.Tech., IIT Kanpur",
@@ -461,7 +511,7 @@ window.AISRI_DATA = {
       title: "AISRI Platform Launch & Wave 1 Surveys",
       status: "Current Milestone",
       date: "December 2026",
-      summary: "Research portal launched at IIM Jammu with eight projects across three phases: Academia, Industry, and Policy & Society."
+      summary: "Research portal launched at IIM Jammu with nine projects across three phases: Academia, Industry, and Policy & Society."
     }
   ]
 };
